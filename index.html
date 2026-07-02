@@ -346,6 +346,8 @@ section{padding:120px 56px}
 .idea-chip:hover{color:var(--white);border-color:var(--border-hover)}
 .idea-chip.active{color:var(--gold);border-color:var(--gold-dim);background:var(--gold-faint)}
 .idea-chip-hint{font-size:11px;color:rgba(245,242,238,0.3);margin-bottom:10px;line-height:1.6}
+.detail-encourage{font-size:13px;color:var(--gold);font-family:var(--serif);font-style:italic;font-weight:400;margin:16px 0 10px;letter-spacing:0.02em;display:flex;align-items:center;gap:8px}
+.detail-encourage::before{content:'✦';font-size:12px;font-style:normal}
 
 
 
@@ -369,7 +371,7 @@ section{padding:120px 56px}
 .form-group input::placeholder,.form-group textarea::placeholder{color:rgba(245,242,238,0.2)}
 .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold-dim)}
 .form-group select option{background:#111}
-.form-group textarea{resize:vertical;min-height:100px}
+.form-group textarea{resize:vertical;min-height:140px;line-height:1.7}
 .form-submit{background:var(--gold);color:var(--black);border:none;font-family:var(--sans);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;padding:18px 36px;cursor:none;transition:opacity 0.2s,transform 0.2s;align-self:flex-start;margin-top:8px}
 .form-submit:hover{opacity:0.88;transform:translateY(-1px)}
 .form-note{font-size:11px;color:rgba(245,242,238,0.25);line-height:1.7}
@@ -1271,7 +1273,8 @@ footer{border-top:1px solid var(--border);padding:48px 56px;display:flex;justify
               <button type="button" class="idea-chip" onclick="toggleChip(this)">Ongoing / monthly</button>
               <button type="button" class="idea-chip" onclick="toggleChip(this)">Not sure yet</button>
             </div>
-            <textarea name="Project Details" id="projectDetails" placeholder="Anything else you'd like to share — your vision, goals, deadlines, or questions..."></textarea>
+            <p class="detail-encourage">The more you share, the better we can prepare — tell us your vision.</p>
+            <textarea name="Project Details" id="projectDetails" placeholder="A few things that help us: What are you hoping to capture? Where will these images live (LinkedIn, website, press, social)? Any timeline or deadline? A brand, mood, or style you love? The more detail, the more prepared we'll be for our conversation."></textarea>
           </div>
           <p class="form-note">Every inquiry is read personally. We'll be in touch within 2 hours to begin a conversation about your project.</p>
           <button type="submit" class="form-submit">Submit Inquiry</button>
