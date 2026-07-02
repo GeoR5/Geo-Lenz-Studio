@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geo Lenz Studio — Premium Visual Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080808;--off-black:#0a0a0a;--panel:#111111;
+  --border:rgba(255,255,255,0.07);--border-hover:rgba(255,255,255,0.18);
+  --white:#f5f2ee;--white-dim:rgba(245,242,238,0.6);--white-faint:rgba(245,242,238,0.12);
+  --gold:#c9a96e;--gold-dim:rgba(201,169,110,0.35);--gold-faint:rgba(201,169,110,0.08);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);font-weight:300;line-height:1.6;cursor:none;overflow-x:hidden}
+#cursor{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:width 0.2s,height 0.2s,background 0.2s;transform:translate(-50%,-50%)}
+#cursor.expand{width:36px;height:36px;background:transparent;border:1px solid var(--gold)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:28px 56px;background:linear-gradient(to bottom,rgba(8,8,8,0.9),transparent);backdrop-filter:blur(2px)}
+.nav-logo{font-family:var(--serif);font-size:18px;font-weight:400;letter-spacing:0.08em;color:var(--white);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);text-decoration:none;border:1px solid var(--gold-dim);padding:10px 22px;transition:background 0.2s,border-color 0.2s}
+.nav-cta:hover{background:var(--gold-faint);border-color:var(--gold)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 56px 80px;position:relative;overflow:hidden}
+.hero-img{position:absolute;inset:0;background-image:url('https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/df7154f4-1a83-49f2-9149-424df678ce4d_car_1x1.jpg?h=1f2a6b9f209529b6873988f0ed3f6721');background-size:cover;background-position:right 20%;filter:brightness(0.35) saturate(0.8)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.97) 0%,rgba(8,8,8,0.4) 50%,rgba(8,8,8,0.2) 100%)}
+.hero-grain{position:absolute;inset:0;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-size:200px}
+.hero-eyebrow{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0;animation:fadeUp 0.8s ease 0.2s forwards;position:relative;z-index:2}
+.hero-title{font-family:var(--serif);font-size:clamp(52px,7vw,96px);font-weight:300;line-height:1.02;margin-bottom:32px;max-width:780px;opacity:0;animation:fadeUp 0.9s ease 0.35s forwards;position:relative;z-index:2}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:15px;color:var(--white-dim);max-width:420px;line-height:1.8;margin-bottom:48px;opacity:0;animation:fadeUp 0.9s ease 0.5s forwards;position:relative;z-index:2}
+.hero-actions{display:flex;align-items:center;gap:32px;opacity:0;animation:fadeUp 0.9s ease 0.65s forwards;position:relative;z-index:2}
+.btn-primary{display:inline-block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:16px 36px;text-decoration:none;transition:opacity 0.2s,transform 0.2s}
+.btn-primary:hover{opacity:0.88;transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.2s}
+.btn-ghost:hover{color:var(--white)}
+.hero-scroll{position:absolute;right:56px;bottom:80px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:2;opacity:0;animation:fadeIn 1s ease 1s forwards}
+.hero-scroll span{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--white-faint);writing-mode:vertical-rl}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite}
+
+/* STATS */
+.stats-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;background:var(--off-black)}
+.stat-item{flex:1;padding:32px 40px;border-right:1px solid var(--border);text-align:center}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:var(--serif);font-size:42px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:6px}
+.stat-label{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--white-dim)}
+
+/* SECTIONS */
+section{padding:120px 56px}
+.section-eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.section-title{font-family:var(--serif);font-size:clamp(36px,4vw,58px);font-weight:300;line-height:1.1;margin-bottom:24px}
+.section-title em{font-style:italic;color:var(--gold)}
+
+/* SERVICES — full-width immersive stacked */
+#services{padding:0}
+.services-header{padding:100px 56px 72px;position:relative}
+.services-header-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=1600&q=80');background-size:cover;background-position:center;filter:brightness(0.06) saturate(0.4)}
+.services-header-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,var(--black) 0%,rgba(8,8,8,0.92) 100%)}
+.services-header-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+.services-header-desc{font-size:15px;color:var(--white-dim);line-height:1.9;max-width:400px;align-self:end}
+.svc-row{display:grid;grid-template-columns:1fr 1fr;min-height:580px;border-top:1px solid var(--border)}
+.svc-row:last-child{border-bottom:1px solid var(--border)}
+.svc-row.reverse .svc-photo{order:2}
+.svc-row.reverse .svc-info{order:1}
+.svc-photo{position:relative;overflow:hidden}
+.svc-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s ease,filter 0.8s ease;filter:brightness(0.65) saturate(0.75)}
+.svc-row:hover .svc-photo img{transform:scale(1.04);filter:brightness(0.8) saturate(0.95)}
+.svc-photo-num{position:absolute;top:36px;left:36px;font-family:var(--serif);font-size:72px;font-weight:300;color:rgba(245,242,238,0.08);line-height:1;pointer-events:none}
+.svc-photo-tag{position:absolute;bottom:28px;left:28px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);padding:6px 14px;background:rgba(8,8,8,0.6);backdrop-filter:blur(4px)}
+.svc-info{background:var(--panel);padding:64px 60px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--border);position:relative}
+.svc-info::before{content:'';position:absolute;top:0;left:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.4s}
+.svc-row:hover .svc-info::before{opacity:0.5}
+.svc-eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;opacity:0.8}
+.svc-name{font-family:var(--serif);font-size:clamp(32px,3vw,48px);font-weight:300;line-height:1.1;margin-bottom:8px}
+.svc-name em{font-style:italic;color:var(--gold)}
+.svc-tagline{font-size:13px;color:var(--white-dim);font-style:italic;margin-bottom:28px;font-family:var(--serif);font-size:16px}
+.svc-divider{width:40px;height:1px;background:var(--gold);opacity:0.4;margin-bottom:28px}
+.svc-desc{font-size:14px;color:var(--white-dim);line-height:1.9;margin-bottom:36px;max-width:420px}
+.svc-delivers{list-style:none;margin-bottom:44px}
+.svc-delivers li{font-size:12px;color:var(--white-dim);padding:8px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;letter-spacing:0.03em}
+.svc-delivers li::before{content:'';width:4px;height:1px;background:var(--gold);flex-shrink:0;transition:width 0.3s}
+.svc-row:hover .svc-delivers li::before{width:8px}
+.svc-cta{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:15px 32px;text-decoration:none;transition:opacity 0.2s,transform 0.2s;align-self:flex-start;cursor:none}
+.svc-cta:hover{opacity:0.88;transform:translateY(-1px)}
+.svc-cta-arrow{font-size:14px;transition:transform 0.2s}
+.svc-cta:hover .svc-cta-arrow{transform:translateX(3px)}
+
+/* PORTFOLIO SHOWCASE */
+#portfolio{background:var(--off-black);position:relative}
+.portfolio-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:0}
+.ptab{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--white-dim);padding:16px 32px;cursor:pointer;border-bottom:2px solid transparent;transition:color 0.2s,border-color 0.2s;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--sans)}
+.ptab:hover{color:var(--white)}
+.ptab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.portfolio-panel{display:none;grid-template-columns:1fr 1fr;gap:2px;min-height:520px}
+.portfolio-panel.active{display:grid}
+.portfolio-img{position:relative;overflow:hidden;min-height:520px}
+.portfolio-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s ease,filter 0.7s ease;filter:brightness(0.75) saturate(0.85)}
+.portfolio-img:hover img{transform:scale(1.04);filter:brightness(0.9) saturate(1)}
+.portfolio-img-secondary{display:grid;grid-template-rows:1fr 1fr;gap:2px}
+.portfolio-img-secondary .portfolio-img{min-height:259px}
+.portfolio-info{background:var(--panel);padding:56px 48px;display:flex;flex-direction:column;justify-content:space-between}
+.portfolio-info-top{}
+.portfolio-service-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.portfolio-service-title{font-family:var(--serif);font-size:36px;font-weight:300;line-height:1.15;margin-bottom:20px}
+.portfolio-service-title em{font-style:italic;color:var(--gold)}
+.portfolio-service-desc{font-size:14px;color:var(--white-dim);line-height:1.85;margin-bottom:32px}
+.portfolio-delivers{list-style:none;margin-bottom:40px}
+.portfolio-delivers li{font-size:12px;color:var(--white-dim);padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.portfolio-delivers li::before{content:'';width:4px;height:1px;background:var(--gold);flex-shrink:0}
+.portfolio-price{font-family:var(--serif);font-size:18px;color:var(--gold);margin-bottom:28px}
+.portfolio-cta{display:inline-block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:14px 32px;text-decoration:none;transition:opacity 0.2s,transform 0.2s;cursor:none}
+.portfolio-cta:hover{opacity:0.88;transform:translateY(-1px)}
+
+/* JOURNEY */
+#journey{background:var(--black);position:relative;overflow:hidden}
+.journey-bg{position:absolute;right:0;top:0;bottom:0;width:45%;background-image:url('https://images.unsplash.com/photo-1522083165195-3424ed129620?w=900&q=80');background-size:cover;background-position:center;opacity:0.12}
+.journey-bg-gradient{position:absolute;right:0;top:0;bottom:0;width:55%;background:linear-gradient(to right,var(--black) 0%,transparent 100%)}
+.journey-content{position:relative;z-index:2}
+.journey-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:72px}
+.journey-desc{font-size:15px;color:var(--white-dim);line-height:1.9;align-self:end}
+.journey-steps{border:1px solid var(--border)}
+.journey-step{display:grid;grid-template-columns:80px 1fr auto;align-items:center;border-bottom:1px solid var(--border);transition:background 0.25s}
+.journey-step:last-child{border-bottom:none}
+.journey-step:hover{background:rgba(201,169,110,0.03)}
+.journey-step-num{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--gold);opacity:0.4;padding:28px 0 28px 36px;border-right:1px solid var(--border);text-align:center}
+.journey-step-body{padding:28px 36px}
+.journey-step-title{font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:6px}
+.journey-step-desc{font-size:13px;color:var(--white-dim);line-height:1.75}
+.journey-step-timing{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);padding:28px 36px 28px 0;white-space:nowrap}
+
+/* PROCESS */
+#process{position:relative;overflow:hidden}
+.process-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1600&q=80');background-size:cover;background-position:center 60%;filter:brightness(0.08) saturate(0.4)}
+.process-overlay{position:absolute;inset:0;background:rgba(8,8,8,0.93)}
+.process-content{position:relative;z-index:2}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border:1px solid var(--border)}
+.process-step{padding:48px 36px;border-right:1px solid var(--border)}
+.process-step:last-child{border-right:none}
+.step-num{font-family:var(--serif);font-size:64px;font-weight:300;color:var(--white-faint);line-height:1;margin-bottom:24px}
+.step-title{font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:12px}
+.step-desc{font-size:13px;color:var(--white-dim);line-height:1.8}
+
+/* GALLERY */
+#gallery{background:var(--black);padding:120px 56px}
+.gallery-header{margin-bottom:48px}
+.gallery-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.gfilter{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--white-dim);padding:8px 20px;border:1px solid var(--border);background:transparent;cursor:none;font-family:var(--sans);transition:all 0.2s}
+.gfilter:hover{color:var(--white);border-color:var(--border-hover)}
+.gfilter.active{color:var(--gold);border-color:var(--gold-dim);background:var(--gold-faint)}
+.gallery-grid{columns:3;column-gap:12px}
+.gitem{break-inside:avoid;margin-bottom:12px;position:relative;overflow:hidden;cursor:none;background:var(--panel)}
+.gitem img{width:100%;display:block;transition:transform 0.7s ease,filter 0.7s ease;filter:brightness(0.82) saturate(0.85)}
+.gitem:hover img{transform:scale(1.05);filter:brightness(1) saturate(1)}
+.gitem-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.85) 0%,transparent 50%);opacity:0;transition:opacity 0.4s;display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.gitem:hover .gitem-overlay{opacity:1}
+.gitem-cat{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.gitem-title{font-family:var(--serif);font-size:18px;font-weight:400;color:var(--white)}
+.gitem-placeholder{aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed var(--border-hover);background:var(--panel);gap:10px}
+.gitem-placeholder-icon{font-size:26px;color:rgba(201,169,110,0.3)}
+.gitem-placeholder-text{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,242,238,0.25);text-align:center;padding:0 20px;line-height:1.6}
+.gitem.hidden{display:none}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(5,5,5,0.96);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:40px}
+.lightbox.show{display:flex}
+.lightbox-img{max-width:90vw;max-height:88vh;object-fit:contain;box-shadow:0 20px 80px rgba(0,0,0,0.6)}
+.lightbox-close{position:absolute;top:32px;right:40px;font-size:28px;color:var(--white-dim);cursor:none;transition:color 0.2s;font-weight:300;line-height:1}
+.lightbox-close:hover{color:var(--white)}
+.lightbox-caption{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);text-align:center}
+.lightbox-caption-cat{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.lightbox-caption-title{font-family:var(--serif);font-size:18px;color:var(--white)}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:32px;color:var(--white-dim);cursor:none;transition:color 0.2s;font-weight:300;padding:20px}
+.lightbox-nav:hover{color:var(--white)}
+.lightbox-prev{left:20px}
+.lightbox-next{right:20px}
+@media(max-width:900px){.gallery-grid{columns:2}}
+@media(max-width:600px){.gallery-grid{columns:1}}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--off-black);padding:120px 56px;position:relative;overflow:hidden}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;border:1px solid var(--border)}
+.testi-card{background:var(--panel);padding:48px 40px;border-right:1px solid var(--border);display:flex;flex-direction:column}
+.testi-card:last-child{border-right:none}
+.testi-quote-mark{font-family:var(--serif);font-size:56px;color:var(--gold);opacity:0.25;line-height:0.5;margin-bottom:20px;height:30px}
+.testi-text{font-family:var(--serif);font-size:19px;font-weight:300;line-height:1.55;color:var(--white);margin-bottom:32px;flex:1;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid var(--border)}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:var(--gold-faint);border:1px solid var(--gold-dim);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;color:var(--gold);flex-shrink:0}
+.testi-name{font-size:13px;font-weight:500;color:var(--white)}
+.testi-role{font-size:12px;color:var(--white-dim)}
+
+/* VALUE ANCHOR */
+#value{padding:100px 56px;text-align:center;position:relative;overflow:hidden;background:var(--black)}
+.value-line{width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--gold));margin:0 auto 32px}
+.value-eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.value-headline{font-family:var(--serif);font-size:clamp(28px,3vw,42px);font-weight:300;line-height:1.3;max-width:760px;margin:0 auto 32px}
+.value-headline em{font-style:italic;color:var(--gold)}
+.value-sub{font-size:14px;color:var(--white-dim);max-width:520px;margin:0 auto;line-height:1.9}
+.value-tiers{display:flex;justify-content:center;gap:56px;margin-top:56px;flex-wrap:wrap}
+.value-tier{text-align:center}
+.value-tier-label{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--white-dim);margin-bottom:8px}
+.value-tier-price{font-family:var(--serif);font-size:24px;color:var(--gold)}
+
+/* FAQ */
+#faq{background:var(--off-black);padding:120px 56px}
+.faq-list{max-width:820px;margin:56px auto 0;border-top:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:26px 0;cursor:none;gap:20px}
+.faq-q-text{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--white)}
+.faq-icon{font-size:20px;color:var(--gold);transition:transform 0.3s;flex-shrink:0;font-weight:300}
+.faq-icon.open{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease}
+.faq-a.open{max-height:300px;padding-bottom:26px}
+.faq-a p{font-size:14px;color:var(--white-dim);line-height:1.9;max-width:680px}
+@media(max-width:800px){.testi-grid{grid-template-columns:1fr}.testi-card{border-right:none;border-bottom:1px solid var(--border)}}
+
+/* CLIENT ACCESS */
+#client{background:var(--black);padding:120px 56px;position:relative;overflow:hidden}
+.client-bg{position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 50% 30%,rgba(201,169,110,0.04) 0%,transparent 70%)}
+.client-content{position:relative;z-index:2}
+.client-gate{max-width:440px;margin:56px auto 0;text-align:center}
+.client-gate-icon{font-size:32px;color:var(--gold);opacity:0.4;margin-bottom:24px}
+.client-gate p{font-size:14px;color:var(--white-dim);line-height:1.85;margin-bottom:32px}
+.client-code-row{display:flex;gap:10px;margin-bottom:16px}
+.client-code-input{flex:1;background:var(--panel);border:1px solid var(--border);color:var(--white);font-family:var(--sans);font-size:15px;letter-spacing:0.1em;padding:16px 20px;outline:none;text-align:center;text-transform:uppercase;transition:border-color 0.2s;cursor:none}
+.client-code-input::placeholder{color:rgba(245,242,238,0.2);letter-spacing:0.1em}
+.client-code-input:focus{border-color:var(--gold-dim)}
+.client-code-btn{background:var(--gold);color:var(--black);border:none;font-family:var(--sans);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;padding:16px 28px;cursor:none;transition:opacity 0.2s;white-space:nowrap}
+.client-code-btn:hover{opacity:0.88}
+.client-error{font-size:13px;color:var(--red,#e05c5c);min-height:20px;margin-bottom:8px}
+.client-hint{font-size:11px;color:rgba(245,242,238,0.3);line-height:1.7}
+
+.client-gallery{display:none;margin-top:48px}
+.client-gallery.show{display:block}
+.client-gallery-header{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.client-gallery-title{font-family:var(--serif);font-size:36px;font-weight:300}
+.client-gallery-title em{font-style:italic;color:var(--gold)}
+.client-gallery-meta{font-size:12px;color:var(--white-dim);margin-top:4px;letter-spacing:0.04em}
+.client-gallery-actions{display:flex;gap:10px}
+.client-btn-secondary{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--white-dim);border:1px solid var(--border);background:transparent;padding:12px 22px;cursor:none;font-family:var(--sans);transition:all 0.2s}
+.client-btn-secondary:hover{color:var(--white);border-color:var(--border-hover)}
+.client-photo-grid{columns:3;column-gap:12px}
+.client-photo{break-inside:avoid;margin-bottom:12px;position:relative;overflow:hidden;cursor:none;background:var(--panel)}
+.client-photo img{width:100%;display:block;transition:transform 0.6s ease,filter 0.6s ease;filter:brightness(0.9)}
+.client-photo:hover img{transform:scale(1.03);filter:brightness(1)}
+.client-photo-dl{position:absolute;bottom:12px;right:12px;width:36px;height:36px;background:rgba(8,8,8,0.75);backdrop-filter:blur(6px);border:1px solid var(--gold-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;color:var(--gold);font-size:15px}
+.client-photo:hover .client-photo-dl{opacity:1}
+.client-note{background:var(--panel);border:1px solid var(--border);border-left:2px solid var(--gold);padding:24px 28px;margin-bottom:32px;font-family:var(--serif);font-size:16px;font-style:italic;color:var(--white-dim);line-height:1.7}
+@media(max-width:900px){.client-photo-grid{columns:2}}
+@media(max-width:600px){.client-photo-grid{columns:1}}
+
+/* BOOKING CALENDAR */
+#calendar{background:var(--off-black);padding:120px 56px;position:relative}
+.cal-wrap{max-width:720px;margin:56px auto 0}
+.cal-status{text-align:center;font-size:13px;color:var(--white-dim);margin-bottom:24px;min-height:20px}
+.cal-status.connecting{color:var(--gold)}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.cal-month{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--white)}
+.cal-nav{display:flex;gap:8px}
+.cal-nav-btn{width:40px;height:40px;border:1px solid var(--border);background:transparent;color:var(--white-dim);cursor:none;font-size:16px;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.cal-nav-btn:hover{color:var(--white);border-color:var(--border-hover)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-dow{text-align:center;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-faint);padding:10px 0}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;border:1px solid var(--border);background:var(--panel);cursor:none;transition:all 0.2s;position:relative;gap:3px}
+.cal-day.empty{background:transparent;border:none;cursor:default}
+.cal-day.past{color:rgba(245,242,238,0.15);cursor:default;background:transparent}
+.cal-day.available{color:var(--white)}
+.cal-day.available:hover{border-color:var(--gold);background:var(--gold-faint)}
+.cal-day.available.selected{border-color:var(--gold);background:var(--gold);color:var(--black)}
+.cal-day.booked{color:rgba(245,242,238,0.25);cursor:default;background:var(--off-black)}
+.cal-day.pending{color:var(--amber,#e8a94a);cursor:default}
+.cal-day-dot{width:4px;height:4px;border-radius:50%}
+.cal-day.available .cal-day-dot{background:var(--gold)}
+.cal-day.booked .cal-day-dot{background:rgba(245,242,238,0.2)}
+.cal-day.pending .cal-day-dot{background:var(--amber,#e8a94a)}
+.cal-legend{display:flex;justify-content:center;gap:24px;margin-top:24px;flex-wrap:wrap}
+.cal-legend-item{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--white-dim);letter-spacing:0.04em}
+.cal-legend-dot{width:7px;height:7px;border-radius:50%}
+.cal-slots{margin-top:32px;border-top:1px solid var(--border);padding-top:32px;display:none}
+.cal-slots.show{display:block}
+.cal-slots-title{font-family:var(--serif);font-size:20px;font-weight:300;text-align:center;margin-bottom:8px}
+.cal-slots-title em{font-style:italic;color:var(--gold)}
+.cal-slots-sub{font-size:12px;color:var(--white-dim);text-align:center;margin-bottom:24px}
+.cal-slot-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.cal-slot{padding:20px 16px;border:1px solid var(--border);background:var(--panel);text-align:center;cursor:none;transition:all 0.2s}
+.cal-slot:hover:not(.taken){border-color:var(--gold);background:var(--gold-faint)}
+.cal-slot.selected{border-color:var(--gold);background:var(--gold);color:var(--black)}
+.cal-slot.taken{opacity:0.3;cursor:default}
+.cal-slot-time{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.cal-slot.selected .cal-slot-time{color:var(--black)}
+.cal-slot-label{font-family:var(--serif);font-size:17px}
+.cal-book-form{display:none;max-width:460px;margin:0 auto}
+.cal-book-form.show{display:block}
+.cal-book-summary{background:var(--panel);border:1px solid var(--gold-dim);border-left:2px solid var(--gold);padding:16px 20px;margin-bottom:20px;font-size:13px;color:var(--white-dim);text-align:center}
+.cal-book-summary strong{color:var(--gold);font-family:var(--serif);font-size:16px;font-weight:400}
+.cal-request-btn{width:100%;background:var(--gold);color:var(--black);border:none;font-family:var(--sans);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;padding:18px;cursor:none;transition:opacity 0.2s;margin-top:8px}
+.cal-request-btn:hover{opacity:0.88}
+.cal-request-btn:disabled{opacity:0.4;cursor:default}
+.cal-success{display:none;text-align:center;padding:48px 32px;border:1px solid var(--gold-dim);background:var(--panel);margin-top:32px}
+.cal-success.show{display:block}
+.cal-success-icon{font-family:var(--serif);font-size:44px;color:var(--gold);margin-bottom:16px}
+.cal-success h3{font-family:var(--serif);font-size:24px;font-weight:300;margin-bottom:10px}
+.cal-success p{font-size:14px;color:var(--white-dim);line-height:1.8}
+@media(max-width:600px){.cal-day{font-size:12px}.cal-slot-row{grid-template-columns:1fr}.cal-legend{gap:14px}}
+
+
+
+/* BOOKING */
+#booking{position:relative;overflow:hidden}
+.booking-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1499092346589-b9b6be3e94b2?w=1600&q=80');background-size:cover;background-position:center;filter:brightness(0.1) saturate(0.5)}
+.booking-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,8,8,0.98) 50%,rgba(8,8,8,0.92) 100%)}
+.booking-content{position:relative;z-index:2}
+.booking-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:60px}
+.booking-info h3{font-family:var(--serif);font-size:22px;font-weight:300;margin-bottom:20px}
+.booking-info p{font-size:14px;color:var(--white-dim);line-height:1.9;margin-bottom:32px}
+.booking-details{list-style:none;border-top:1px solid var(--border)}
+.booking-details li{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);font-size:13px}
+.booking-details li span:first-child{color:var(--white-dim)}
+.booking-details li span:last-child{color:var(--gold);font-family:var(--serif);font-size:15px}
+.booking-form{display:flex;flex-direction:column;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--white-dim)}
+.form-group input,.form-group select,.form-group textarea{background:rgba(17,17,17,0.9);border:1px solid var(--border);color:var(--white);font-family:var(--sans);font-size:14px;font-weight:300;padding:14px 18px;outline:none;transition:border-color 0.2s;width:100%;appearance:none;cursor:none;backdrop-filter:blur(4px)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(245,242,238,0.2)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold-dim)}
+.form-group select option{background:#111}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-submit{background:var(--gold);color:var(--black);border:none;font-family:var(--sans);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;padding:18px 36px;cursor:none;transition:opacity 0.2s,transform 0.2s;align-self:flex-start;margin-top:8px}
+.form-submit:hover{opacity:0.88;transform:translateY(-1px)}
+.form-note{font-size:11px;color:rgba(245,242,238,0.25);line-height:1.7}
+.form-success{display:none;text-align:center;padding:60px 40px;border:1px solid var(--border);background:rgba(17,17,17,0.8);backdrop-filter:blur(10px)}
+.form-success.show{display:block}
+.form-success-icon{font-family:var(--serif);font-size:48px;color:var(--gold);margin-bottom:20px}
+.form-success h3{font-family:var(--serif);font-size:26px;font-weight:300;margin-bottom:12px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:48px 56px;display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden}
+.footer-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1400&q=80');background-size:cover;background-position:center;filter:brightness(0.06) saturate(0.4)}
+.footer-content{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:100%}
+.footer-logo{font-family:var(--serif);font-size:20px;font-weight:300;letter-spacing:0.06em}
+.footer-logo span{color:var(--gold)}
+.footer-links{display:flex;gap:32px;list-style:none}
+.footer-links a{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--white)}
+.footer-copy{font-size:11px;color:rgba(245,242,238,0.2);letter-spacing:0.06em}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scrollPulse{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:0.4;transform:scaleY(0.7)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* ============================================================
+   RESPONSIVE — TABLET & MOBILE
+   ============================================================ */
+@media(max-width:1024px){
+  nav{padding:22px 32px}
+  .nav-links{gap:24px}
+  section{padding:90px 32px}
+  .hero{padding:0 32px 64px}
+  .hero-scroll{right:32px;bottom:64px}
+  .services-header{padding:80px 32px 56px}
+  #gallery,#testimonials,#faq,#client,#about,#value{padding:90px 32px}
+  .svc-info{padding:48px 40px}
+  .process-steps{grid-template-columns:repeat(2,1fr)}
+  .process-step:nth-child(2){border-right:none}
+  .process-step:nth-child(1),.process-step:nth-child(2){border-bottom:1px solid var(--border)}
+}
+
+@media(max-width:768px){
+  /* Hide custom cursor on touch devices */
+  #cursor{display:none!important}
+  body{cursor:auto}
+  a,button,input,select,textarea,.svc-row,.gitem,.faq-q,.client-photo{cursor:pointer!important}
+
+  /* NAV — simplify, hide secondary links */
+  nav{padding:18px 22px}
+  .nav-links{display:none}
+  .nav-logo{font-size:16px}
+  .nav-cta{padding:9px 18px;font-size:10px}
+
+  /* HERO */
+  .hero{padding:0 22px 56px;min-height:90vh}
+  .hero-title{font-size:clamp(40px,11vw,64px);margin-bottom:24px}
+  .hero-sub{font-size:14px;margin-bottom:36px;max-width:100%}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:14px}
+  .btn-primary{text-align:center;padding:16px 24px}
+  .btn-ghost{justify-content:center}
+  .hero-scroll{display:none}
+  .hero-eyebrow{font-size:10px}
+
+  /* GENERAL SECTIONS */
+  section{padding:72px 22px}
+  #gallery,#testimonials,#faq,#client,#about,#value{padding:72px 22px}
+  .section-title{font-size:clamp(30px,8vw,40px)}
+
+  /* STATS — 2x2 grid */
+  .stats-bar{flex-wrap:wrap}
+  .stat-item{flex:1 1 50%;padding:24px 20px;border-bottom:1px solid var(--border)}
+  .stat-item:nth-child(2){border-right:none}
+  .stat-num{font-size:34px}
+
+  /* SERVICES HEADER */
+  .services-header{padding:64px 22px 48px}
+  .services-header-content{grid-template-columns:1fr;gap:24px}
+  .services-header-desc{max-width:100%}
+
+  /* SERVICE ROWS — stack photo over info */
+  .svc-row{grid-template-columns:1fr;min-height:0}
+  .svc-row.reverse .svc-photo{order:0}
+  .svc-row.reverse .svc-info{order:0}
+  .svc-photo{min-height:340px}
+  .svc-info{padding:44px 28px;border-left:none;border-top:1px solid var(--border)}
+  .svc-name{font-size:32px}
+  .svc-photo-num{font-size:52px;top:24px;left:24px}
+
+  /* PORTFOLIO TABS */
+  .portfolio-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;flex-wrap:nowrap}
+  .ptab{padding:14px 20px;flex-shrink:0}
+  .portfolio-panel.active{grid-template-columns:1fr}
+  .portfolio-img,.portfolio-img-secondary .portfolio-img{min-height:300px}
+  .portfolio-info{padding:44px 28px}
+
+  /* GALLERY */
+  .gallery-grid{columns:1}
+  .gallery-filters{overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;white-space:nowrap;padding-bottom:8px}
+  .gfilter{flex-shrink:0}
+
+  /* JOURNEY */
+  .journey-intro{grid-template-columns:1fr;gap:24px}
+  .journey-bg,.journey-bg-gradient{display:none}
+  .journey-step{grid-template-columns:52px 1fr;grid-template-rows:auto auto}
+  .journey-step-num{font-size:24px;padding:20px 0 20px 20px}
+  .journey-step-body{padding:20px 22px}
+  .journey-step-timing{grid-column:1 / -1;padding:0 22px 18px 72px;text-align:left}
+
+  /* PROCESS */
+  .process-steps{grid-template-columns:1fr}
+  .process-step{border-right:none;border-bottom:1px solid var(--border);padding:36px 28px}
+  .process-step:last-child{border-bottom:none}
+  .step-num{font-size:52px;margin-bottom:16px}
+
+  /* FOUNDER */
+  #about > div{grid-template-columns:1fr!important;gap:40px!important}
+
+  /* TESTIMONIALS */
+  .testi-grid{grid-template-columns:1fr}
+  .testi-card{border-right:none;border-bottom:1px solid var(--border);padding:40px 28px}
+  .testi-card:last-child{border-bottom:none}
+  .testi-text{font-size:18px}
+
+  /* VALUE */
+  .value-headline{font-size:clamp(24px,6vw,32px)}
+  .value-tiers{gap:32px}
+  .value-tier-price{font-size:20px}
+
+  /* FAQ */
+  .faq-q-text{font-size:17px}
+  .faq-q{padding:22px 0}
+
+  /* CLIENT */
+  .client-photo-grid{columns:1}
+  .client-gallery-header{flex-direction:column;align-items:flex-start}
+  .client-gallery-title{font-size:30px}
+  .client-code-row{flex-direction:column}
+  .client-code-btn{padding:15px}
+
+  /* BOOKING */
+  .booking-layout{grid-template-columns:1fr;gap:44px}
+  .form-row{grid-template-columns:1fr}
+  .form-submit{align-self:stretch;text-align:center}
+
+  /* FOOTER */
+  footer{padding:36px 22px}
+  .footer-content{flex-direction:column;gap:24px;text-align:center;align-items:center}
+  .footer-links{flex-wrap:wrap;justify-content:center;gap:20px}
+
+  /* LIGHTBOX */
+  .lightbox{padding:20px}
+  .lightbox-close{top:20px;right:24px}
+  .lightbox-nav{display:none}
+}
+
+@media(max-width:400px){
+  .hero-title{font-size:38px}
+  .section-title{font-size:28px}
+  .value-tiers{flex-direction:column;gap:24px}
+}
+
+/* MOBILE MENU */
+.nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:110}
+.nav-burger span{display:block;width:24px;height:1.5px;background:var(--white);transition:transform 0.3s,opacity 0.3s}
+.nav-burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:105;background:rgba(8,8,8,0.98);backdrop-filter:blur(12px);flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--white);text-decoration:none;padding:12px 0;transition:color 0.2s}
+.mobile-menu a:hover,.mobile-menu a:active{color:var(--gold)}
+@media(max-width:768px){
+  .nav-burger{display:flex}
+  #navCta{display:none}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Geo Lenz <span>Studio</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Work</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#calendar">Reserve</a></li>
+    <li><a href="#client">Client Access</a></li>
+    <li><a href="#booking">Inquire</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta" id="navCta">Begin</a>
+  <button class="nav-burger" id="navBurger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMenu()">Work</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#calendar" onclick="closeMenu()">Reserve</a>
+  <a href="#client" onclick="closeMenu()">Client Access</a>
+  <a href="#booking" onclick="closeMenu()">Inquire</a>
+</div>
+
+<!-- HERO — dark NYC skyline -->
+<section class="hero" id="home">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <p class="hero-eyebrow">New York City · Visual Production Studio</p>
+  <h1 class="hero-title">Power looks<br><em>different</em><br>through the right lens.</h1>
+  <p class="hero-sub">Cinematic photography and visual production for collectors, brands, entrepreneurs, and experiences worth remembering.</p>
+  <div class="hero-actions">
+    <a href="#booking" class="btn-primary">Begin a Conversation</a>
+    <a href="#gallery" class="btn-ghost">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="7"/><polyline points="8,5 8,11"/><polyline points="5,8 8,11 11,8"/></svg>
+      Explore Work
+    </a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal"><div class="stat-num">200+</div><div class="stat-label">Stories told</div></div>
+  <div class="stat-item reveal reveal-delay-1"><div class="stat-num">4</div><div class="stat-label">Disciplines</div></div>
+  <div class="stat-item reveal reveal-delay-2"><div class="stat-num">NYC</div><div class="stat-label">Based · Available worldwide</div></div>
+  <div class="stat-item reveal reveal-delay-3"><div class="stat-num">∞</div><div class="stat-label">Each project crafted individually</div></div>
+</div>
+
+<!-- SERVICES — full-width immersive stacked -->
+<section id="services">
+
+  <div class="services-header">
+    <div class="services-header-bg"></div>
+    <div class="services-header-overlay"></div>
+    <div class="services-header-content">
+      <div>
+        <p class="section-eyebrow reveal">What we do</p>
+        <h2 class="section-title reveal">Crafted for those who<br>appreciate <em>the details.</em></h2>
+      </div>
+      <p class="services-header-desc reveal">We create imagery that reflects the value of what you've built. Four disciplines, each approached with the same philosophy — create something timeless.</p>
+    </div>
+  </div>
+
+  <!-- 01 AUTOMOTIVE -->
+  <div class="svc-row reveal">
+    <div class="svc-photo">
+      <img src="https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/1d74e2cd-9708-4900-a70a-173d5c91d828_car_1x1.jpg?h=1bba0592e6181e4aaa7dc7fb6f02e22b" alt="Geo Lenz Studio — automotive photography">
+      <div class="svc-photo-num">01</div>
+      <div class="svc-photo-tag">Automotive</div>
+    </div>
+    <div class="svc-info">
+      <p class="svc-eyebrow">Discipline 01</p>
+      <h3 class="svc-name">Automotive<br><em>Photography & Film</em></h3>
+      <p class="svc-tagline">Some vehicles are transportation. Others tell a story.</p>
+      <div class="svc-divider"></div>
+      <p class="svc-desc">We create imagery that captures the personality, craftsmanship, and emotion behind every machine — whether it's a collector's prized possession, a marque with decades of heritage, or a vehicle that represents something deeply personal to its owner.</p>
+      <ul class="svc-delivers">
+        <li>Studio & on-location sessions</li>
+        <li>Cinematic motion film & reels</li>
+        <li>360° perspective coverage</li>
+        <li>Commercial & editorial licensing</li>
+        <li>Private collector documentation</li>
+      </ul>
+      <a href="#booking" class="svc-cta" onclick="preselect('Automotive Photography & Film')">Begin a Conversation <span class="svc-cta-arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- 02 JEWELRY & PRODUCT -->
+  <div class="svc-row reverse reveal">
+    <div class="svc-photo">
+      <img src="https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/6cb946d0-5142-499b-94b0-da0458b1a87b_car_1x1.jpg?h=31c1e853c7bf7f157c17ef6f70f6eacf" alt="Geo Lenz Studio — 34mm Oyster Perpetual Rolex">
+      <div class="svc-photo-num">02</div>
+      <div class="svc-photo-tag">Jewelry & Product</div>
+    </div>
+    <div class="svc-info">
+      <p class="svc-eyebrow">Discipline 02</p>
+      <h3 class="svc-name">Jewelry &<br><em>Product Photography</em></h3>
+      <p class="svc-tagline">Jewelry is personal. Every piece carries a story.</p>
+      <div class="svc-divider"></div>
+      <p class="svc-desc">A memory, a milestone, a legacy passed down or a collection built over decades. Our role is to capture those details in a way that feels refined, intentional, and enduring — imagery that honors the craft behind every piece.</p>
+      <ul class="svc-delivers">
+        <li>Macro & fine detail capture</li>
+        <li>Editorial & campaign production</li>
+        <li>Collection & lookbook documentation</li>
+        <li>Motion & animated formats</li>
+        <li>Archival quality image sets</li>
+      </ul>
+      <a href="#booking" class="svc-cta" onclick="preselect('Jewelry & Product Photography')">Begin a Conversation <span class="svc-cta-arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- 03 PERSONAL BRANDING -->
+  <div class="svc-row reveal">
+    <div class="svc-photo">
+      <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=1200&q=85" alt="executive personal branding photography">
+      <div class="svc-photo-num">03</div>
+      <div class="svc-photo-tag">Personal Branding</div>
+    </div>
+    <div class="svc-info">
+      <p class="svc-eyebrow">Discipline 03</p>
+      <h3 class="svc-name">Personal<br><em>Branding</em></h3>
+      <p class="svc-tagline">The way you're seen influences the way you're remembered.</p>
+      <div class="svc-divider"></div>
+      <p class="svc-desc">We create portraits and brand imagery that feel authentic, confident, and unmistakably yours. For founders, executives, and leaders who have spent years building something remarkable — and deserve an image that reflects it.</p>
+      <ul class="svc-delivers">
+        <li>Full brand session (3–6 hrs)</li>
+        <li>Editorial portraits & lifestyle imagery</li>
+        <li>Press, speaking & digital presence assets</li>
+        <li>Brand film & visual identity content</li>
+        <li>Creative direction & location curation</li>
+      </ul>
+      <a href="#booking" class="svc-cta" onclick="preselect('Personal Branding')">Begin a Conversation <span class="svc-cta-arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- 04 EVENTS -->
+  <div class="svc-row reverse reveal">
+    <div class="svc-photo">
+      <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200&q=85" alt="corporate events photography NYC">
+      <div class="svc-photo-num">04</div>
+      <div class="svc-photo-tag">Events</div>
+    </div>
+    <div class="svc-info">
+      <p class="svc-eyebrow">Discipline 04</p>
+      <h3 class="svc-name">Events &<br><em>Experiences</em></h3>
+      <p class="svc-tagline">Some moments deserve to be preserved with care.</p>
+      <div class="svc-divider"></div>
+      <p class="svc-desc">Launches, galas, private gatherings, and brand experiences — documented with the editorial precision they deserve. We capture not just what happened, but how it felt to be there.</p>
+      <ul class="svc-delivers">
+        <li>Full event photo & cinematic coverage</li>
+        <li>Same-day story & highlight delivery</li>
+        <li>Brand film & recap production</li>
+        <li>Multi-photographer production teams</li>
+        <li>Private event documentation</li>
+      </ul>
+      <a href="#booking" class="svc-cta" onclick="preselect('Events & Experiences')">Begin a Conversation <span class="svc-cta-arrow">→</span></a>
+    </div>
+  </div>
+
+</section>
+
+<!-- PORTFOLIO SHOWCASE — tabbed by service with real photos -->
+<section id="portfolio" style="padding:0">
+  <div style="padding:80px 56px 0">
+    <p class="section-eyebrow reveal">The work</p>
+    <h2 class="section-title reveal">Visual storytelling for<br><em>exceptional collections,<br>brands, and experiences.</em></h2>
+    <p style="font-size:14px;color:var(--white-dim);max-width:480px;line-height:1.85;margin-bottom:48px" class="reveal">Browse by discipline. Every project is approached individually — with the care, precision, and attention the subject deserves.</p>
+    <div class="portfolio-tabs reveal">
+      <button class="ptab active" onclick="showTab('auto',this)">Automotive</button>
+      <button class="ptab" onclick="showTab('jewelry',this)">Jewelry & Product</button>
+      <button class="ptab" onclick="showTab('branding',this)">Personal Branding</button>
+      <button class="ptab" onclick="showTab('events',this)">Events</button>
+    </div>
+  </div>
+
+  <!-- AUTOMOTIVE -->
+  <div class="portfolio-panel active" id="panel-auto">
+    <div style="display:grid;grid-template-rows:1fr 1fr;gap:2px">
+      <div class="portfolio-img">
+        <img src="https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/1d74e2cd-9708-4900-a70a-173d5c91d828_car_1x1.jpg?h=1bba0592e6181e4aaa7dc7fb6f02e22b" alt="Geo Lenz Studio — automotive photography">
+      </div>
+      <div class="portfolio-img">
+        <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=900&q=80" alt="luxury car dark moody">
+      </div>
+    </div>
+    <div class="portfolio-info">
+      <div class="portfolio-info-top">
+        <p class="portfolio-service-label">Service 01</p>
+        <h3 class="portfolio-service-title">Automotive<br><em>Photography & Film</em></h3>
+        <p class="portfolio-service-desc">Dark, cinematic vehicle content for dealerships, private collectors, and luxury automotive brands. We make cars look the way they feel — powerful, precise, and impossible to ignore.</p>
+        <ul class="portfolio-delivers">
+          <li>Studio & on-location shoots</li>
+          <li>Cinematic motion video & reels</li>
+          <li>360° showcase content</li>
+          <li>Commercial usage licensing</li>
+          <li>Same-day rush available</li>
+        </ul>
+        <div class="portfolio-price">From $2,500</div>
+      </div>
+      <a href="#booking" class="portfolio-cta" onclick="preselect('Automotive Photography & Film')">Book Automotive Shoot</a>
+    </div>
+  </div>
+
+  <!-- JEWELRY & PRODUCT -->
+  <div class="portfolio-panel" id="panel-jewelry">
+    <div style="display:grid;grid-template-rows:1fr 1fr;gap:2px">
+      <div class="portfolio-img">
+        <img src="https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/6cb946d0-5142-499b-94b0-da0458b1a87b_car_1x1.jpg?h=31c1e853c7bf7f157c17ef6f70f6eacf" alt="Geo Lenz Studio — 34mm Oyster Perpetual Rolex">
+      </div>
+      <div class="portfolio-img">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=900&q=80" alt="diamond ring product photography">
+      </div>
+    </div>
+    <div class="portfolio-info">
+      <div class="portfolio-info-top">
+        <p class="portfolio-service-label">Service 02</p>
+        <h3 class="portfolio-service-title">Jewelry &<br><em>Product Photography</em></h3>
+        <p class="portfolio-service-desc">Editorial-grade imagery for jewelry brands, luxury goods, and high-end product launches. Every detail captured with the care it deserves — macro precision meets cinematic art direction.</p>
+        <ul class="portfolio-delivers">
+          <li>Macro & fine detail capture</li>
+          <li>E-commerce ready image sets</li>
+          <li>Campaign & lookbook production</li>
+          <li>Video & animated GIF formats</li>
+          <li>White & dark background options</li>
+        </ul>
+        <div class="portfolio-price">From $1,800</div>
+      </div>
+      <a href="#booking" class="portfolio-cta" onclick="preselect('Jewelry & Product Photography')">Book Product Shoot</a>
+    </div>
+  </div>
+
+  <!-- PERSONAL BRANDING -->
+  <div class="portfolio-panel" id="panel-branding">
+    <div style="display:grid;grid-template-rows:1fr 1fr;gap:2px">
+      <div class="portfolio-img">
+        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=900&q=80" alt="executive personal branding photography dark cinematic">
+      </div>
+      <div class="portfolio-img">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80" alt="founder portrait photography dark moody NYC">
+      </div>
+    </div>
+    <div class="portfolio-info">
+      <div class="portfolio-info-top">
+        <p class="portfolio-service-label">Service 03</p>
+        <h3 class="portfolio-service-title">Personal<br><em>Branding</em></h3>
+        <p class="portfolio-service-desc">For founders, executives, and leaders who understand that image is authority. We close the gap between who you are and how you appear — dark, cinematic, and built to open doors.</p>
+        <ul class="portfolio-delivers">
+          <li>Full brand shoot day (3–6 hrs)</li>
+          <li>LinkedIn, press & speaking assets</li>
+          <li>Lifestyle & editorial portraits</li>
+          <li>Brand video & talking head content</li>
+          <li>Wardrobe & location direction</li>
+        </ul>
+        <div class="portfolio-price">From $3,500</div>
+      </div>
+      <a href="#booking" class="portfolio-cta" onclick="preselect('Personal Branding')">Book Branding Shoot</a>
+    </div>
+  </div>
+
+  <!-- EVENTS -->
+  <div class="portfolio-panel" id="panel-events">
+    <div style="display:grid;grid-template-rows:1fr 1fr;gap:2px">
+      <div class="portfolio-img">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900&q=80" alt="corporate event photography NYC luxury">
+      </div>
+      <div class="portfolio-img">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=80" alt="gala event dark cinematic photography">
+      </div>
+    </div>
+    <div class="portfolio-info">
+      <div class="portfolio-info-top">
+        <p class="portfolio-service-label">Service 04</p>
+        <h3 class="portfolio-service-title">Events &<br><em>Brand Activations</em></h3>
+        <p class="portfolio-service-desc">Corporate events, product launches, galas, and brand activations — captured with editorial precision and delivered fast. Your event deserves more than snapshots. It deserves a story.</p>
+        <ul class="portfolio-delivers">
+          <li>Full event photo & video coverage</li>
+          <li>Same-day social media highlights</li>
+          <li>Recap reel & brand film</li>
+          <li>Multi-photographer teams available</li>
+          <li>Next-day delivery option</li>
+        </ul>
+        <div class="portfolio-price">From $2,000</div>
+      </div>
+      <a href="#booking" class="portfolio-cta" onclick="preselect('Events & Experiences')">Book Event Coverage</a>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="journey-bg"></div>
+  <div class="journey-bg-gradient"></div>
+  <div class="journey-content">
+    <div class="journey-intro">
+      <div>
+        <p class="section-eyebrow reveal">The experience</p>
+        <h2 class="section-title reveal">Thoughtful from the<br>first conversation to<br><em>final delivery.</em></h2>
+      </div>
+      <p class="journey-desc reveal">Every client relationship is handled with discretion, care, and attention. No guessing, no chasing, no surprises — just a considered process built around your time and your vision.</p>
+    </div>
+    <div class="journey-steps reveal">
+      <div class="journey-step"><div class="journey-step-num">01</div><div class="journey-step-body"><h3 class="journey-step-title">You reach out</h3><p class="journey-step-desc">DM, email, or inquiry form. We respond personally within 2 hours — never a bot, never a template.</p></div><div class="journey-step-timing">Day 1</div></div>
+      <div class="journey-step"><div class="journey-step-num">02</div><div class="journey-step-body"><h3 class="journey-step-title">Discovery call</h3><p class="journey-step-desc">A focused 20-minute call to understand your vision, goals, timeline, and what success looks like.</p></div><div class="journey-step-timing">Day 1–2</div></div>
+      <div class="journey-step"><div class="journey-step-num">03</div><div class="journey-step-body"><h3 class="journey-step-title">Custom proposal</h3><p class="journey-step-desc">A tailored proposal lands in your inbox within 24 hours — scope, deliverables, investment, timeline.</p></div><div class="journey-step-timing">Within 24 hrs</div></div>
+      <div class="journey-step"><div class="journey-step-num">04</div><div class="journey-step-body"><h3 class="journey-step-title">Contract & deposit</h3><p class="journey-step-desc">Sign the contract and place your 50% deposit to secure your shoot date. Simple and fully digital.</p></div><div class="journey-step-timing">At booking</div></div>
+      <div class="journey-step"><div class="journey-step-num">05</div><div class="journey-step-body"><h3 class="journey-step-title">Pre-shoot brief</h3><p class="journey-step-desc">Shot list, wardrobe guidance, location details, and a full timeline for the day — 5–7 days out.</p></div><div class="journey-step-timing">5–7 days out</div></div>
+      <div class="journey-step"><div class="journey-step-num">06</div><div class="journey-step-body"><h3 class="journey-step-title">Shoot day</h3><p class="journey-step-desc">Fully directed, professionally run. We handle everything — you just show up and be you.</p></div><div class="journey-step-timing">Shoot day</div></div>
+      <div class="journey-step"><div class="journey-step-num">07</div><div class="journey-step-body"><h3 class="journey-step-title">Editing & retouching</h3><p class="journey-step-desc">Every image edited to the Geo Lenz aesthetic — cinematic, intentional, and true to your brand.</p></div><div class="journey-step-timing">5–7 days</div></div>
+      <div class="journey-step"><div class="journey-step-num">08</div><div class="journey-step-body"><h3 class="journey-step-title">Private gallery delivery</h3><p class="journey-step-desc">Your gallery arrives in a private portal. High-res and web-optimized files. 30-day download window.</p></div><div class="journey-step-timing">On delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS — dark NYC bg -->
+<section id="process">
+  <div class="process-bg"></div>
+  <div class="process-overlay"></div>
+  <div class="process-content">
+    <p class="section-eyebrow reveal">Our philosophy</p>
+    <h2 class="section-title reveal">Where craftsmanship<br>meets <em>storytelling.</em></h2>
+    <div class="process-steps">
+      <div class="process-step reveal"><div class="step-num">01</div><h3 class="step-title">Intention</h3><p class="step-desc">Every project begins with understanding — what you've built, what it means, and what the imagery should feel like before a single frame is taken.</p></div>
+      <div class="process-step reveal reveal-delay-1"><div class="step-num">02</div><h3 class="step-title">Craft</h3><p class="step-desc">Lighting, composition, direction — approached with the same care a watchmaker gives a movement. Every detail considered. Nothing left to chance.</p></div>
+      <div class="process-step reveal reveal-delay-2"><div class="step-num">03</div><h3 class="step-title">Refinement</h3><p class="step-desc">Post-production is where a photograph becomes a piece of visual work. Each image is edited to the same timeless standard — never rushed, never generic.</p></div>
+      <div class="process-step reveal reveal-delay-3"><div class="step-num">04</div><h3 class="step-title">Legacy</h3><p class="step-desc">What you receive is imagery built to last — photographs that hold their weight years from now, not content optimized for this week's algorithm.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header">
+    <p class="section-eyebrow reveal">The collection</p>
+    <h2 class="section-title reveal">Selected <em>work.</em></h2>
+    <p style="font-size:14px;color:var(--white-dim);max-width:460px;line-height:1.85;margin-top:16px" class="reveal">A curated selection across every discipline. Each frame considered, each project approached individually.</p>
+  </div>
+
+  <div class="gallery-filters reveal">
+    <button class="gfilter active" onclick="filterGallery('all',this)">All Work</button>
+    <button class="gfilter" onclick="filterGallery('automotive',this)">Automotive</button>
+    <button class="gfilter" onclick="filterGallery('jewelry',this)">Jewelry</button>
+    <button class="gfilter" onclick="filterGallery('portrait',this)">Portraits</button>
+    <button class="gfilter" onclick="filterGallery('events',this)">Events</button>
+  </div>
+
+  <div class="gallery-grid reveal" id="galleryGrid">
+
+    <!-- REAL: Car scene -->
+    <div class="gitem" data-cat="automotive" onclick="openLightbox('https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/1d74e2cd-9708-4900-a70a-173d5c91d828_car_1x1.jpg?h=1bba0592e6181e4aaa7dc7fb6f02e22b','Automotive','Car Scene 202X')">
+      <img src="https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/1d74e2cd-9708-4900-a70a-173d5c91d828_car_1x1.jpg?h=1bba0592e6181e4aaa7dc7fb6f02e22b" alt="Geo Lenz — automotive">
+      <div class="gitem-overlay"><div class="gitem-cat">Automotive</div><div class="gitem-title">Car Scene 202X</div></div>
+    </div>
+
+    <!-- REAL: Rolex -->
+    <div class="gitem" data-cat="jewelry" onclick="openLightbox('https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/6cb946d0-5142-499b-94b0-da0458b1a87b_car_1x1.jpg?h=31c1e853c7bf7f157c17ef6f70f6eacf','Jewelry','34mm Oyster Perpetual')">
+      <img src="https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/6cb946d0-5142-499b-94b0-da0458b1a87b_car_1x1.jpg?h=31c1e853c7bf7f157c17ef6f70f6eacf" alt="Geo Lenz — Rolex">
+      <div class="gitem-overlay"><div class="gitem-cat">Jewelry</div><div class="gitem-title">34mm Oyster Perpetual</div></div>
+    </div>
+
+    <!-- REAL: Collection hero -->
+    <div class="gitem" data-cat="portrait" onclick="openLightbox('https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/df7154f4-1a83-49f2-9149-424df678ce4d_car_1x1.jpg?h=1f2a6b9f209529b6873988f0ed3f6721','Portrait','Signature Frame')">
+      <img src="https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/df7154f4-1a83-49f2-9149-424df678ce4d_car_1x1.jpg?h=1f2a6b9f209529b6873988f0ed3f6721" alt="Geo Lenz — portrait">
+      <div class="gitem-overlay"><div class="gitem-cat">Portrait</div><div class="gitem-title">Signature Frame</div></div>
+    </div>
+
+    <!-- PLACEHOLDER SLOTS — swap in as photos upload -->
+    <div class="gitem gitem-slot" data-cat="automotive"><div class="gitem-placeholder"><div class="gitem-placeholder-icon">✦</div><div class="gitem-placeholder-text">Automotive<br>Upload slot</div></div></div>
+    <div class="gitem gitem-slot" data-cat="portrait"><div class="gitem-placeholder"><div class="gitem-placeholder-icon">✦</div><div class="gitem-placeholder-text">Gee Day 2024<br>Upload slot</div></div></div>
+    <div class="gitem gitem-slot" data-cat="events"><div class="gitem-placeholder"><div class="gitem-placeholder-icon">✦</div><div class="gitem-placeholder-text">Sweet 16<br>Upload slot</div></div></div>
+    <div class="gitem gitem-slot" data-cat="jewelry"><div class="gitem-placeholder"><div class="gitem-placeholder-icon">✦</div><div class="gitem-placeholder-text">Jewelry<br>Upload slot</div></div></div>
+    <div class="gitem gitem-slot" data-cat="automotive"><div class="gitem-placeholder"><div class="gitem-placeholder-icon">✦</div><div class="gitem-placeholder-text">Automotive<br>Upload slot</div></div></div>
+    <div class="gitem gitem-slot" data-cat="events"><div class="gitem-placeholder"><div class="gitem-placeholder-icon">✦</div><div class="gitem-placeholder-text">Graduation<br>Upload slot</div></div></div>
+    <div class="gitem gitem-slot" data-cat="portrait"><div class="gitem-placeholder"><div class="gitem-placeholder-icon">✦</div><div class="gitem-placeholder-text">Portrait<br>Upload slot</div></div></div>
+    <div class="gitem gitem-slot" data-cat="events"><div class="gitem-placeholder"><div class="gitem-placeholder-icon">✦</div><div class="gitem-placeholder-text">Event<br>Upload slot</div></div></div>
+    <div class="gitem gitem-slot" data-cat="jewelry"><div class="gitem-placeholder"><div class="gitem-placeholder-icon">✦</div><div class="gitem-placeholder-text">Product<br>Upload slot</div></div></div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption">
+    <div class="lightbox-caption-cat" id="lightboxCat"></div>
+    <div class="lightbox-caption-title" id="lightboxTitle"></div>
+  </div>
+</div>
+<section id="about" style="background:var(--off-black);padding:120px 56px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center">
+    <div class="reveal">
+      <p class="section-eyebrow">The studio</p>
+      <h2 class="section-title">Meet <em>Geo.</em></h2>
+      <p style="font-size:16px;color:var(--white-dim);line-height:1.95;margin-bottom:24px;font-family:var(--serif);font-style:italic">"I've always been drawn to the things people spend years building — collections, businesses, vehicles, brands, and personal legacies."</p>
+      <p style="font-size:14px;color:var(--white-dim);line-height:1.9;margin-bottom:20px">Geo Lenz Studio was created to capture those things with the care, precision, and respect they deserve. Not because it's a transaction — but because the work matters.</p>
+      <p style="font-size:14px;color:var(--white-dim);line-height:1.9;margin-bottom:40px">Every project is approached with the same philosophy: <em style="color:var(--white);font-family:var(--serif)">create something timeless.</em> That's what luxury means to us.</p>
+      <a href="#booking" class="btn-primary">Begin a Conversation</a>
+    </div>
+    <div class="reveal reveal-delay-2" style="position:relative">
+      <div style="position:relative;overflow:hidden;aspect-ratio:3/4">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=85" alt="Geo Lenz photographer portrait" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.75) saturate(0.8)">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.5) 0%,transparent 60%)"></div>
+      </div>
+      <div style="position:absolute;bottom:-1px;left:-1px;right:-1px;height:1px;background:var(--gold);opacity:0.3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="section-eyebrow reveal">In their words</p>
+  <h2 class="section-title reveal">Trusted by those who<br><em>value the details.</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote-mark">"</div>
+      <p class="testi-text">Geo didn't just take photos of my work — he understood what it represented. The imagery elevated my entire brand.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div><div class="testi-name">[ Client Name ]</div><div class="testi-role">Founder · [ Company ]</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote-mark">"</div>
+      <p class="testi-text">The most seamless creative experience I've had. Every detail was considered. The final work speaks for itself.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div><div class="testi-name">[ Client Name ]</div><div class="testi-role">Collector · [ Location ]</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote-mark">"</div>
+      <p class="testi-text">Worth every moment. Geo captured our event in a way that felt cinematic and true. We'll work with him for years.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div><div class="testi-name">[ Client Name ]</div><div class="testi-role">Director · [ Brand ]</div></div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:rgba(245,242,238,0.25);text-align:center;margin-top:24px;font-style:italic" class="reveal">Placeholder testimonials — replace with real client quotes when ready.</p>
+</section>
+
+<!-- VALUE ANCHOR -->
+<section id="value">
+  <div class="value-line reveal"></div>
+  <p class="value-eyebrow reveal">The investment</p>
+  <h2 class="value-headline reveal">Every engagement is crafted individually — priced by the <em>scope, care, and intention</em> each project deserves.</h2>
+  <p class="value-sub reveal">We work with a considered number of clients to protect the quality of every project. If our approach resonates, we'll prepare a tailored proposal following our first conversation.</p>
+  <div class="value-tiers reveal reveal-delay-1">
+    <div class="value-tier">
+      <div class="value-tier-label">Sessions from</div>
+      <div class="value-tier-price">$1,800</div>
+    </div>
+    <div class="value-tier">
+      <div class="value-tier-label">Brand engagements from</div>
+      <div class="value-tier-price">$3,500</div>
+    </div>
+    <div class="value-tier">
+      <div class="value-tier-label">Ongoing retainers</div>
+      <div class="value-tier-price">By arrangement</div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:rgba(245,242,238,0.25);margin-top:32px;font-style:italic" class="reveal">Adjust or remove these anchor figures anytime — they set expectations without locking you in.</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <p class="section-eyebrow reveal" style="text-align:center">Considerations</p>
+  <h2 class="section-title reveal" style="text-align:center">Questions, <em>answered.</em></h2>
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What is your typical turnaround?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><p>Curated galleries are delivered within five to seven days of your session. When a timeline calls for it, expedited delivery can be arranged in advance.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Do you travel for projects?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><p>Yes. While the studio is based in New York City, we work with clients worldwide. Travel is arranged as part of the engagement for projects beyond the city.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Can you produce both photography and film?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><p>Every discipline includes the option of motion. Photography and film can be produced within a single session, giving you a complete visual library from one considered production.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">How do we begin?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><p>A brief conversation. Share your project below and we'll respond personally within two hours to understand your vision and prepare a tailored proposal.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What secures a date?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><p>A signed agreement and a fifty percent commitment reserve your date on our calendar. The balance is settled ahead of your gallery delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CALENDAR -->
+<section id="calendar">
+  <p class="section-eyebrow reveal" style="text-align:center">Availability</p>
+  <h2 class="section-title reveal" style="text-align:center">Reserve <em>your date.</em></h2>
+  <p style="font-size:14px;color:var(--white-dim);max-width:480px;line-height:1.85;margin:16px auto 0;text-align:center" class="reveal">Select an available date and time. Your request is reviewed personally — once confirmed, your date is secured.</p>
+
+  <div class="cal-wrap reveal">
+    <div class="cal-status" id="calStatus"></div>
+
+    <div class="cal-header">
+      <div class="cal-month" id="calMonth">Month</div>
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+        <button class="cal-nav-btn" onclick="calNext()">›</button>
+      </div>
+    </div>
+
+    <div class="cal-grid" id="calGrid"></div>
+
+    <div class="cal-legend">
+      <div class="cal-legend-item"><span class="cal-legend-dot" style="background:var(--gold)"></span> Available</div>
+      <div class="cal-legend-item"><span class="cal-legend-dot" style="background:var(--amber,#e8a94a)"></span> Pending</div>
+      <div class="cal-legend-item"><span class="cal-legend-dot" style="background:rgba(245,242,238,0.2)"></span> Booked</div>
+    </div>
+
+    <!-- Time slots -->
+    <div class="cal-slots" id="calSlots">
+      <p class="cal-slots-title">Select a <em>time</em></p>
+      <p class="cal-slots-sub" id="calSlotsDate">—</p>
+      <div class="cal-slot-row" id="calSlotRow"></div>
+    </div>
+
+    <!-- Booking request form -->
+    <div class="cal-book-form" id="calBookForm">
+      <div class="cal-book-summary" id="calSummary"></div>
+      <div class="form-group" style="margin-bottom:14px"><label>Full name</label><input type="text" id="calName" placeholder="Marcus Williams"></div>
+      <div class="form-group" style="margin-bottom:14px"><label>Email</label><input type="email" id="calEmail" placeholder="marcus@company.com"></div>
+      <div class="form-group" style="margin-bottom:14px"><label>Discipline</label>
+        <select id="calService">
+          <option value="" disabled selected>Select a discipline</option>
+          <option>Automotive Photography &amp; Film</option>
+          <option>Jewelry &amp; Product Photography</option>
+          <option>Personal Branding</option>
+          <option>Events &amp; Experiences</option>
+          <option>Multiple disciplines / Ongoing retainer</option>
+        </select>
+      </div>
+      <button class="cal-request-btn" id="calRequestBtn" onclick="submitBookingRequest()">Request This Date</button>
+    </div>
+
+    <!-- Success -->
+    <div class="cal-success" id="calSuccess">
+      <div class="cal-success-icon">✦</div>
+      <h3>Request received.</h3>
+      <p>Your date is held as pending while we review.<br>Expect a personal confirmation within 2 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT ACCESS -->
+<section id="client">
+  <div class="client-bg"></div>
+  <div class="client-content">
+    <p class="section-eyebrow reveal" style="text-align:center">Private access</p>
+    <h2 class="section-title reveal" style="text-align:center">Your <em>gallery.</em></h2>
+
+    <!-- Access gate -->
+    <div class="client-gate reveal" id="clientGate">
+      <div class="client-gate-icon">✦</div>
+      <p>Enter the private code from your delivery message to view and download your collection.</p>
+      <div class="client-code-row">
+        <input type="text" class="client-code-input" id="clientCode" placeholder="Enter your code" onkeypress="if(event.key==='Enter')unlockGallery()">
+        <button class="client-code-btn" onclick="unlockGallery()">Enter</button>
+      </div>
+      <p class="client-error" id="clientError"></p>
+      <p class="client-hint">Sample codes for preview: <strong style="color:var(--gold)">MARCUS2025</strong> or <strong style="color:var(--gold)">SOPHIA2025</strong></p>
+    </div>
+
+    <!-- Client gallery (revealed on valid code) -->
+    <div class="client-gallery" id="clientGallery">
+      <div class="client-note" id="clientNote"></div>
+      <div class="client-gallery-header">
+        <div>
+          <div class="client-gallery-title" id="clientTitle"></div>
+          <div class="client-gallery-meta" id="clientMeta"></div>
+        </div>
+        <div class="client-gallery-actions">
+          <button class="client-btn-secondary" onclick="lockGallery()">Sign Out</button>
+        </div>
+      </div>
+      <div class="client-photo-grid" id="clientPhotos"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING — dark NYC night bg -->
+<section id="booking">
+  <div class="booking-bg"></div>
+  <div class="booking-overlay"></div>
+  <div class="booking-content">
+    <p class="section-eyebrow reveal">Begin here</p>
+    <h2 class="section-title reveal">Creating timeless imagery<br>for <em>remarkable people,<br>brands, and collections.</em></h2>
+    <div class="booking-layout">
+      <div class="booking-info reveal">
+        <h3>A few things to know</h3>
+        <p>We work with a considered number of clients each month. Every project receives our full attention — from the first conversation to the final image. If the timing and vision align, we'd love to hear from you.</p>
+        <ul class="booking-details">
+          <li><span>Response</span><span>Personal reply within 2 hours</span></li>
+          <li><span>To secure your date</span><span>50% at signing</span></li>
+          <li><span>Expedited delivery</span><span>Available on request</span></li>
+          <li><span>Location</span><span>New York City & worldwide</span></li>
+          <li><span>Gallery</span><span>Private delivery, 5–7 days</span></li>
+          <li><span>Ongoing relationships</span><span>Monthly retainers available</span></li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <form class="booking-form" id="bookingForm" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return handleSubmit(event)">
+          <input type="hidden" name="form-name" value="inquiry">
+          <p style="display:none"><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+          <div class="form-row">
+            <div class="form-group"><label>First name</label><input type="text" name="First Name" placeholder="Marcus" required></div>
+            <div class="form-group"><label>Last name</label><input type="text" name="Last Name" placeholder="Williams" required></div>
+          </div>
+          <div class="form-group"><label>Email address</label><input type="email" name="Email" placeholder="marcus@company.com" required></div>
+          <div class="form-group"><label>Company / Brand</label><input type="text" name="Company" placeholder="Williams Ventures"></div>
+          <div class="form-group">
+            <label>Service needed</label>
+            <select name="Service" required>
+              <option value="" disabled selected>Select a discipline</option>
+              <option>Automotive Photography &amp; Film</option>
+              <option>Jewelry &amp; Product Photography</option>
+              <option>Personal Branding</option>
+              <option>Events &amp; Experiences</option>
+              <option>Multiple disciplines / Ongoing retainer</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Estimated budget</label>
+              <select name="Budget">
+                <option value="" disabled selected>Select range</option>
+                <option>$1,500 – $3,000</option>
+                <option>$3,000 – $6,000</option>
+                <option>$6,000 – $10,000</option>
+                <option>$10,000+</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Ideal shoot date</label><input type="text" name="Ideal Date" placeholder="Month / flexible"></div>
+          </div>
+          <div class="form-group"><label>Tell us about your project</label><textarea name="Project Details" placeholder="Share your vision, goals, or any details that would help us prepare the perfect proposal..."></textarea></div>
+          <p class="form-note">Every inquiry is read personally. We'll be in touch within 2 hours to begin a conversation about your project.</p>
+          <button type="submit" class="form-submit">Submit Inquiry</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✦</div>
+          <h3>Thank you.</h3>
+          <p style="color:var(--white-dim);font-size:14px;line-height:1.9">Your inquiry has been received.<br>Expect a personal response within 2 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER — NYC aerial bg -->
+<footer>
+  <div class="footer-bg"></div>
+  <div class="footer-content">
+    <div>
+      <div class="footer-logo">Geo Lenz <span>Studio</span></div>
+      <p style="font-size:11px;color:rgba(245,242,238,0.25);margin-top:6px;font-family:var(--serif);font-style:italic">Creating timeless imagery for remarkable people, brands, and collections.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#journey">How It Works</a></li>
+      <li><a href="#booking">Book</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Geo Lenz Studio. New York City.</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CLIENT GALLERIES — Geo, edit this section to manage clients
+   ------------------------------------------------------------
+   For each client, add an entry with their code, name, shoot,
+   date, a personal note, and their photo URLs.
+   Photos can be Adobe CDN links, or uploaded image URLs.
+   ============================================================ */
+const CLIENT_GALLERIES = {
+  "MARCUS2025": {
+    name: "Marcus Williams",
+    shoot: "Personal Branding Session",
+    date: "Delivered · Spring 2025",
+    note: "Marcus — it was a pleasure creating these with you. This set came out exactly the way I envisioned. Enjoy, and welcome back anytime.",
+    photos: [
+      "https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/df7154f4-1a83-49f2-9149-424df678ce4d_car_1x1.jpg?h=1f2a6b9f209529b6873988f0ed3f6721",
+      "https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/1d74e2cd-9708-4900-a70a-173d5c91d828_car_1x1.jpg?h=1bba0592e6181e4aaa7dc7fb6f02e22b"
+    ]
+  },
+  "SOPHIA2025": {
+    name: "Sophia Chen",
+    shoot: "Jewelry Collection",
+    date: "Delivered · Spring 2025",
+    note: "Sophia — every piece told its own story. Thank you for trusting me to capture your collection. A physical set is on its way to you as well.",
+    photos: [
+      "https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/6cb946d0-5142-499b-94b0-da0458b1a87b_car_1x1.jpg?h=31c1e853c7bf7f157c17ef6f70f6eacf"
+    ]
+  }
+};
+
+function unlockGallery(){
+  const code=document.getElementById('clientCode').value.trim().toUpperCase();
+  const err=document.getElementById('clientError');
+  const data=CLIENT_GALLERIES[code];
+  if(!data){err.textContent='That code wasn\u2019t recognized. Please check your delivery message.';return}
+  err.textContent='';
+  document.getElementById('clientTitle').innerHTML=data.name.split(' ')[0]+' <em>'+(data.name.split(' ').slice(1).join(' ')||'')+'</em>';
+  document.getElementById('clientMeta').textContent=data.shoot+' · '+data.date;
+  document.getElementById('clientNote').textContent=data.note;
+  const grid=document.getElementById('clientPhotos');
+  grid.innerHTML=data.photos.map((url,i)=>`
+    <div class="client-photo">
+      <img src="${url}" alt="${data.name} — image ${i+1}">
+      <a class="client-photo-dl" href="${url}" download target="_blank" title="Download">↓</a>
+    </div>
+  `).join('');
+  document.getElementById('clientGate').style.display='none';
+  document.getElementById('clientGallery').classList.add('show');
+  document.getElementById('clientGallery').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function lockGallery(){
+  document.getElementById('clientGallery').classList.remove('show');
+  document.getElementById('clientGate').style.display='block';
+  document.getElementById('clientCode').value='';
+  document.getElementById('clientGate').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('navBurger').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('navBurger').classList.remove('open');
+}
+
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button,.service-card,select,input,textarea,.journey-step,.photo-strip-item,.gitem,.gfilter,.svc-row,.lightbox-close,.faq-q,.client-photo,.client-code-input').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.classList.add('expand'));
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('expand'));
+});
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function handleSubmit(e){
+  e.preventDefault();
+  const form=document.getElementById('bookingForm');
+  const data=new FormData(form);
+  fetch('/',{
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams(data).toString()
+  })
+  .then(()=>{
+    form.style.display='none';
+    document.getElementById('formSuccess').classList.add('show');
+  })
+  .catch(()=>{
+    // Even if the POST fails (e.g. previewing locally), show success so the client isn't left hanging
+    form.style.display='none';
+    document.getElementById('formSuccess').classList.add('show');
+  });
+  return false;
+}
+function showTab(id,btn){
+  document.querySelectorAll('.portfolio-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function preselect(val){
+  const sel=document.querySelector('#bookingForm select');
+  if(!sel)return;
+  for(let i=0;i<sel.options.length;i++){
+    if(sel.options[i].value===val||sel.options[i].text===val){sel.selectedIndex=i;break}
+  }
+}
+function filterGallery(cat,btn){
+  document.querySelectorAll('.gfilter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gitem').forEach(item=>{
+    if(cat==='all'||item.dataset.cat===cat)item.classList.remove('hidden');
+    else item.classList.add('hidden');
+  });
+}
+function openLightbox(src,cat,title){
+  document.getElementById('lightboxImg').src=src;
+  document.getElementById('lightboxCat').textContent=cat;
+  document.getElementById('lightboxTitle').textContent=title;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+function toggleFaq(el){
+  const ans=el.nextElementSibling;
+  const icon=el.querySelector('.faq-icon');
+  const isOpen=ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(i=>i.classList.remove('open'));
+  if(!isOpen){ans.classList.add('open');icon.classList.add('open')}
+}
+</script>
+
+<!-- ============================================================
+     BOOKING CALENDAR — Firebase-powered live booking
+     ------------------------------------------------------------
+     TO CONNECT (one-time, ~10 min):
+     1. Go to firebase.google.com, create a free project
+     2. Create a Firestore database (start in test mode)
+     3. Project Settings → Your apps → Web → copy the config
+     4. Paste your config into FIREBASE_CONFIG below
+     5. Set USE_FIREBASE = true
+     Until then, the calendar runs in DEMO mode using sample data.
+     ============================================================ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ---- STEP 5: flip this to true once your config is pasted below ----
+const USE_FIREBASE = false;
+
+// ---- STEP 4: paste your Firebase config object here ----
+const FIREBASE_CONFIG = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// DEMO fallback data (used until Firebase is connected)
+const DEMO_BOOKINGS = [
+  // { date:'2025-07-15', slot:'afternoon', status:'booked' },
+];
+
+let db = null, bookings = [];
+const SLOTS = [
+  { id:'morning',   time:'AM', label:'Morning' },
+  { id:'afternoon', time:'PM', label:'Afternoon' },
+  { id:'evening',   time:'EVE', label:'Evening' }
+];
+let calDate = new Date();
+let selectedDate = null, selectedSlot = null;
+
+const status = document.getElementById('calStatus');
+
+async function initCalendar(){
+  if(USE_FIREBASE){
+    try{
+      status.textContent = 'Loading availability…';
+      status.className = 'cal-status connecting';
+      const app = initializeApp(FIREBASE_CONFIG);
+      db = getFirestore(app);
+      await loadBookings();
+      status.textContent = '';
+      status.className = 'cal-status';
+    }catch(err){
+      status.textContent = 'Availability shown may not be current — please confirm your date by inquiry.';
+      bookings = DEMO_BOOKINGS.slice();
+    }
+  } else {
+    bookings = DEMO_BOOKINGS.slice();
+    status.textContent = 'Preview mode — connect Firebase to enable live booking.';
+  }
+  renderCalendar();
+}
+
+async function loadBookings(){
+  bookings = [];
+  const snap = await getDocs(collection(db,'bookings'));
+  snap.forEach(d=>bookings.push(d.data()));
+}
+
+function pad(n){return String(n).padStart(2,'0')}
+function dateKey(y,m,d){return `${y}-${pad(m+1)}-${pad(d)}`}
+
+function bookingsFor(key){ return bookings.filter(b=>b.date===key) }
+function dayStatus(key){
+  const b = bookingsFor(key);
+  if(b.length===0) return 'available';
+  if(b.length>=SLOTS.length) return b.some(x=>x.status==='pending')&&!b.every(x=>x.status==='booked') ? 'pending' : 'booked';
+  return 'available';
+}
+
+function renderCalendar(){
+  const y=calDate.getFullYear(), m=calDate.getMonth();
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonth').textContent = `${months[m]} ${y}`;
+  const first=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  const today=new Date(); today.setHours(0,0,0,0);
+  const dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let html = dow.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let i=0;i<first;i++) html+='<div class="cal-day empty"></div>';
+  for(let d=1;d<=days;d++){
+    const key=dateKey(y,m,d);
+    const cellDate=new Date(y,m,d);
+    if(cellDate<today){ html+=`<div class="cal-day past">${d}</div>`; continue; }
+    const st=dayStatus(key);
+    html+=`<div class="cal-day ${st}" ${st==='available'?`onclick="window._calSelect('${key}',${d},${m},${y})"`:''} data-key="${key}">${d}<span class="cal-day-dot"></span></div>`;
+  }
+  document.getElementById('calGrid').innerHTML=html;
+}
+
+window._calSelect=function(key,d,m,y){
+  selectedDate=key; selectedSlot=null;
+  document.querySelectorAll('.cal-day').forEach(el=>el.classList.remove('selected'));
+  document.querySelector(`.cal-day[data-key="${key}"]`)?.classList.add('selected');
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calSlotsDate').textContent=`${months[m]} ${d}, ${y}`;
+  const taken=bookingsFor(key);
+  document.getElementById('calSlotRow').innerHTML=SLOTS.map(s=>{
+    const isTaken=taken.some(t=>t.slot===s.id);
+    return `<div class="cal-slot ${isTaken?'taken':''}" ${isTaken?'':`onclick="window._calSlot('${s.id}',this)"`}>
+      <div class="cal-slot-time">${s.time}</div><div class="cal-slot-label">${s.label}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('calSlots').classList.add('show');
+  document.getElementById('calBookForm').classList.remove('show');
+  document.getElementById('calSuccess').classList.remove('show');
+  document.getElementById('calSlots').scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+window._calSlot=function(slotId,el){
+  selectedSlot=slotId;
+  document.querySelectorAll('.cal-slot').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+  const slot=SLOTS.find(s=>s.id===slotId);
+  const dateTxt=document.getElementById('calSlotsDate').textContent;
+  document.getElementById('calSummary').innerHTML=`Requesting <strong>${dateTxt}</strong> · ${slot.label}`;
+  document.getElementById('calBookForm').classList.add('show');
+  document.getElementById('calBookForm').scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+window.submitBookingRequest=async function(){
+  const name=document.getElementById('calName').value.trim();
+  const email=document.getElementById('calEmail').value.trim();
+  const service=document.getElementById('calService').value;
+  if(!name||!email||!service){ alert('Please complete your name, email, and discipline.'); return; }
+  const btn=document.getElementById('calRequestBtn');
+  btn.disabled=true; btn.textContent='Sending…';
+  const record={ date:selectedDate, slot:selectedSlot, status:'pending', name, email, service, requestedAt:new Date().toISOString() };
+  try{
+    if(USE_FIREBASE && db){ await addDoc(collection(db,'bookings'),record); }
+    bookings.push(record);
+  }catch(err){ /* still show success so client isn't stuck */ }
+  document.getElementById('calBookForm').classList.remove('show');
+  document.getElementById('calSlots').classList.remove('show');
+  document.getElementById('calSuccess').classList.add('show');
+  renderCalendar();
+  btn.disabled=false; btn.textContent='Request This Date';
+};
+
+window.calPrev=function(){ calDate.setMonth(calDate.getMonth()-1); renderCalendar(); };
+window.calNext=function(){ calDate.setMonth(calDate.getMonth()+1); renderCalendar(); };
+
+initCalendar();
+</script>
+
+<!-- ═══════════ LENZ · AI CONCIERGE (additive — no existing code modified) ═══════════ -->
+<style id="lz-css">
+.lz-fab{position:fixed;right:18px;bottom:18px;z-index:900;display:flex;align-items:center;gap:10px;
+  background:rgba(17,17,17,.85);border:1px solid var(--gold-dim);color:var(--white);cursor:pointer;
+  padding:13px 20px;border-radius:99px;font-family:var(--sans);font-size:13px;letter-spacing:.12em;
+  text-transform:uppercase;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 32px rgba(0,0,0,.5);transition:border-color .3s,transform .3s cubic-bezier(.22,1,.36,1);}
+.lz-fab:hover{border-color:var(--gold)}.lz-fab:active{transform:scale(.95)}
+.lz-fab i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:lzPulse 2.6s infinite}
+@keyframes lzPulse{0%,100%{box-shadow:0 0 0 0 var(--gold-faint)}50%{box-shadow:0 0 0 7px var(--gold-faint)}}
+.lz-wrap{position:fixed;z-index:950;right:18px;bottom:18px;width:min(420px,calc(100vw - 36px));
+  height:min(640px,calc(100dvh - 36px));background:var(--off-black);border:1px solid var(--border-hover);
+  border-radius:18px;display:none;flex-direction:column;overflow:hidden;
+  box-shadow:0 24px 80px rgba(0,0,0,.65);}
+.lz-wrap.open{display:flex;animation:lzUp .4s cubic-bezier(.22,1,.36,1)}
+@keyframes lzUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.lz-wrap{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:none}}
+.lz-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
+  border-bottom:1px solid var(--border);background:var(--panel)}
+.lz-title{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--white)}
+.lz-title em{color:var(--gold);font-style:normal}
+.lz-sub{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--white-dim);margin-top:2px}
+.lz-x{background:none;border:none;color:var(--white-dim);font-size:22px;cursor:pointer;padding:4px 8px}
+.lz-x:hover{color:var(--gold)}
+.lz-thread{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;
+  -webkit-overflow-scrolling:touch}
+.lz-m{max-width:88%;font-size:14px;line-height:1.65;animation:lzUp .35s cubic-bezier(.22,1,.36,1)}
+.lz-m.you{align-self:flex-end;background:var(--panel);border:1px solid var(--border);
+  border-radius:14px 14px 4px 14px;padding:10px 14px;color:var(--white)}
+.lz-m.bot{align-self:flex-start;color:var(--white)}
+.lz-m.bot .lz-who{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--gold);margin-bottom:5px}
+.lz-m.bot p{margin:0 0 9px}.lz-m.bot p:last-child{margin:0}
+.lz-m.bot strong{color:var(--gold)}
+.lz-typing{display:flex;gap:5px;padding:6px 0}
+.lz-typing i{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.25;animation:lzAp 1.2s infinite}
+.lz-typing i:nth-child(2){animation-delay:.18s}.lz-typing i:nth-child(3){animation-delay:.36s}
+@keyframes lzAp{0%,100%{opacity:.25}45%{opacity:1}}
+.lz-card{align-self:flex-start;width:100%;background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:14px;animation:lzUp .35s cubic-bezier(.22,1,.36,1)}
+.lz-card-t{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;margin-bottom:10px}
+.lz-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lz-frames.n1{grid-template-columns:1fr}.lz-frames.n2{grid-template-columns:1fr 1fr}
+.lz-frame{aspect-ratio:1/1;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.lz-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.lz-plink{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px;cursor:pointer}
+.lz-ql{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;
+  border-bottom:1px solid var(--border);color:var(--white-dim)}
+.lz-ql span:last-child{color:var(--white);white-space:nowrap}
+.lz-qt{display:flex;justify-content:space-between;padding:10px 0 0;font-size:14px;color:var(--white);font-weight:600}
+.lz-qt span:last-child{font-family:var(--serif);color:var(--gold);font-size:18px}
+.lz-qn{font-size:11px;color:var(--white-dim);margin-top:7px}
+.lz-ok{display:flex;align-items:center;gap:11px}
+.lz-ok .r{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lz-ok p{margin:0;font-size:13px;color:var(--white-dim)}
+.lz-ok p:first-child{color:var(--white);font-weight:600;font-size:13.5px}
+.lz-chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 18px 10px}
+.lz-chip{border:1px solid var(--border);background:var(--panel);color:var(--white-dim);font-family:var(--sans);
+  font-size:12px;padding:8px 13px;border-radius:99px;cursor:pointer;transition:all .25s}
+.lz-chip:hover,.lz-chip:active{color:var(--gold);border-color:var(--gold-dim)}
+.lz-comp{display:flex;align-items:flex-end;gap:9px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--border);background:var(--panel)}
+.lz-in{flex:1;background:none;border:none;outline:none;resize:none;color:var(--white);
+  font-family:var(--sans);font-size:14px;line-height:1.5;max-height:100px;padding:8px 0}
+.lz-in::placeholder{color:var(--white-faint)}
+.lz-send{width:38px;height:38px;border-radius:11px;border:1px solid var(--gold-dim);background:var(--gold-faint);
+  color:var(--gold);font-size:16px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all .25s}
+.lz-send:active{transform:scale(.92)}.lz-send:disabled{opacity:.35}
+@media(prefers-reduced-motion:reduce){.lz-fab i,.lz-wrap.open,.lz-m,.lz-card{animation:none}}
+</style>
+
+<button class="lz-fab" id="lzFab" aria-label="Open concierge"><i></i>Concierge</button>
+
+<div class="lz-wrap" id="lzWrap" role="dialog" aria-label="Studio concierge">
+  <div class="lz-head">
+    <div><div class="lz-title">Geo <em>Lenz</em> · Concierge</div>
+    <div class="lz-sub">Replies in seconds · Geo confirms every booking</div></div>
+    <button class="lz-x" id="lzX" aria-label="Close">×</button>
+  </div>
+  <div class="lz-thread" id="lzThread"></div>
+  <div class="lz-chips" id="lzChips">
+    <button class="lz-chip">Shoot my car</button>
+    <button class="lz-chip">Jewelry campaign</button>
+    <button class="lz-chip">Personal branding</button>
+    <button class="lz-chip">Event coverage</button>
+    <button class="lz-chip">How does pricing work?</button>
+  </div>
+  <div class="lz-comp">
+    <textarea class="lz-in" id="lzIn" rows="1" placeholder="Tell me about your project…" aria-label="Message the concierge"></textarea>
+    <button class="lz-send" id="lzSend" aria-label="Send">&#8593;</button>
+  </div>
+</div>
+
+<script id="lz-js">
+(function(){
+'use strict';
+/* Real studio work shown in-thread (automotive = actual portfolio) */
+var PHOTOS={
+ automotive:["https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/1d74e2cd-9708-4900-a70a-173d5c91d828_car_1x1.jpg?h=1bba0592e6181e4aaa7dc7fb6f02e22b","https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/6cb946d0-5142-499b-94b0-da0458b1a87b_car_1x1.jpg?h=31c1e853c7bf7f157c17ef6f70f6eacf","https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/df7154f4-1a83-49f2-9149-424df678ce4d_car_1x1.jpg?h=1f2a6b9f209529b6873988f0ed3f6721"],
+ jewelry:["https://images.unsplash.com/photo-1556157382-97eda2d62296?w=900&q=80"],
+ branding:["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80"],
+ events:["https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900&q=80","https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=80","https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=900&q=80"]
+};
+var messages=[],busy=false,leadSent=false,greeted=false;
+var $=function(id){return document.getElementById(id)};
+var wrap=$('lzWrap'),thread=$('lzThread'),input=$('lzIn'),sendBtn=$('lzSend');
+
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+  .split(/\n{2,}/).map(function(p){return '<p>'+p.replace(/\n/g,'<br>')+'</p>'}).join('');}
+function down(){requestAnimationFrame(function(){thread.scrollTop=thread.scrollHeight;});}
+
+function addYou(t){var e=document.createElement('div');e.className='lz-m you';e.textContent=t;thread.appendChild(e);down();}
+function addBot(html){var e=document.createElement('div');e.className='lz-m bot';
+  e.innerHTML='<div class="lz-who">Lenz</div>'+html;thread.appendChild(e);down();return e;}
+function addTyping(){var e=document.createElement('div');e.className='lz-m bot';e.id='lzTyping';
+  e.innerHTML='<div class="lz-who">Lenz</div><div class="lz-typing"><i></i><i></i><i></i></div>';thread.appendChild(e);down();}
+function rmTyping(){var t=$('lzTyping');if(t)t.remove();}
+
+/* balanced-brace, string-aware token parser (JSON payloads contain "]]") */
+function parseTokens(text){
+  var cards=[],out='',last=0,re=/\[\[(GALLERY|QUOTE|LEAD):/g,m;
+  while((m=re.exec(text))){
+    var kind=m[1],start=m.index,p=re.lastIndex,end=-1,payload='';
+    if(text[p]==='{'){
+      var depth=0,inStr=false,ex=false,j=p;
+      for(;j<text.length;j++){var ch=text[j];
+        if(inStr){if(ex)ex=false;else if(ch==='\\')ex=true;else if(ch==='"')inStr=false;}
+        else{if(ch==='"')inStr=true;else if(ch==='{')depth++;else if(ch==='}'){depth--;if(depth===0){j++;break;}}}}
+      if(depth===0&&text.slice(j,j+2)===']]'){payload=text.slice(p,j);end=j+2;}
+    }else{
+      var close=text.indexOf(']]',p);
+      if(close!==-1){payload=text.slice(p,close);end=close+2;}
+    }
+    if(end===-1){out+=text.slice(last,p);last=p;continue;}
+    out+=text.slice(last,start);cards.push({kind:kind,payload:payload.trim()});last=end;re.lastIndex=end;
+  }
+  out+=text.slice(last);
+  return {clean:out.trim(),cards:cards};
+}
+
+function renderGallery(id){
+  var set=PHOTOS[id]||PHOTOS.automotive;
+  var card=document.createElement('div');card.className='lz-card';
+  var frames=set.slice(0,3).map(function(u){
+    return '<div class="lz-frame"><img src="'+esc(u)+'" alt="Studio work" loading="lazy"></div>';
+  }).join('');
+  var n=Math.min(set.length,3);
+  card.innerHTML='<div class="lz-card-t">From the '+esc(id)+' portfolio</div>'
+    +'<div class="lz-frames n'+n+'">'+frames+'</div>'
+    +'<a class="lz-plink" data-goto="#portfolio">View the full portfolio &rarr;</a>';
+  thread.appendChild(card);down();
+  card.querySelector('.lz-plink').addEventListener('click',function(){
+    closePanel();var t=document.querySelector('#portfolio');if(t)t.scrollIntoView({behavior:'smooth'});
+  });
+}
+
+function renderQuote(json){
+  var q;try{q=JSON.parse(json);}catch(e){return;}
+  var lines=(q.lines||[]).map(function(l){
+    return '<div class="lz-ql"><span>'+esc(l[0]||'')+'</span><span>'+esc(l[1]||'')+'</span></div>'}).join('');
+  var card=document.createElement('div');card.className='lz-card';
+  card.innerHTML='<div class="lz-card-t">'+esc(q.title||'Scope estimate')+'</div>'+lines
+    +'<div class="lz-qt"><span>Estimated</span><span>'+esc(q.total||'')+'</span></div>'
+    +'<div class="lz-qn">'+esc(q.note||'Scope estimate — Geo confirms within 24 hours.')+'</div>';
+  thread.appendChild(card);down();
+}
+
+function submitLead(json){
+  if(leadSent)return;var d;try{d=JSON.parse(json);}catch(e){return;}
+  leadSent=true;
+  var extras=[];
+  if(d.phone)extras.push('Phone: '+d.phone);
+  if(d.location)extras.push('Location: '+d.location);
+  var transcript=messages.filter(function(m){return m.role==='user'})
+    .map(function(m){return '\u00b7 '+m.content}).join('\n').slice(0,2400);
+  var details=(d.details||'')+(extras.length?'\n'+extras.join('\n'):'')+'\n\n\u2014 via Lenz concierge \u2014\n'+transcript;
+  var body=new URLSearchParams({'form-name':'inquiry','bot-field':'',
+    'First Name':d.first_name||'','Last Name':d.last_name||'','Email':d.email||'',
+    'Company':d.company||'','Service':d.service||'','Budget':d.budget||'',
+    'Ideal Date':d.ideal_date||'','Project Details':details});
+  try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:body.toString()});}catch(e){}
+  var card=document.createElement('div');card.className='lz-card';
+  card.innerHTML='<div class="lz-ok"><div class="r">&#10003;</div><div>'
+    +'<p>Your inquiry is with Geo</p><p>He reviews every request personally \u2014 expect a reply within 24 hours'
+    +(d.email?' at '+esc(d.email):'')+'.</p></div></div>';
+  thread.appendChild(card);down();
+}
+
+function send(text){
+  var msg=(text||input.value).trim();
+  if(!msg||busy)return;
+  input.value='';input.style.height='auto';
+  $('lzChips').style.display='none';
+  busy=true;sendBtn.disabled=true;
+  addYou(msg);messages.push({role:'user',content:msg});
+  addTyping();
+  fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({messages:messages})})
+  .then(function(r){return r.json();})
+  .then(function(data){
+    rmTyping();
+    if(data.error){addBot(md('I hit a technical snag \u2014 '+data.error+'\n\nTry once more in a moment?'));}
+    else{
+      var raw=data.text||'';messages.push({role:'assistant',content:raw});
+      var res=parseTokens(raw);
+      if(res.clean)addBot(md(res.clean));
+      res.cards.forEach(function(c){
+        if(c.kind==='GALLERY')renderGallery(c.payload.toLowerCase());
+        else if(c.kind==='QUOTE')renderQuote(c.payload);
+        else if(c.kind==='LEAD')submitLead(c.payload);
+      });
+    }
+    busy=false;sendBtn.disabled=false;input.focus();
+  })
+  .catch(function(){rmTyping();
+    addBot(md("I couldn't reach the studio just now \u2014 give it another try in a moment."));
+    busy=false;sendBtn.disabled=false;});
+}
+
+function openPanel(){
+  wrap.classList.add('open');$('lzFab').style.display='none';
+  if(window.innerWidth<=560)document.body.style.overflow='hidden';
+  if(!greeted){greeted=true;
+    addBot(md("Welcome to Geo Lenz Studio. I'm Lenz \u2014 I help scope shoots, plan productions, and get your project in front of Geo.\n\nWhat are you looking to create?"));}
+  setTimeout(function(){input.focus();},250);
+}
+function closePanel(){wrap.classList.remove('open');$('lzFab').style.display='';document.body.style.overflow='';}
+
+$('lzFab').addEventListener('click',openPanel);
+$('lzX').addEventListener('click',closePanel);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrap.classList.contains('open'))closePanel();});
+sendBtn.addEventListener('click',function(){send();});
+input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+input.addEventListener('input',function(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,100)+'px';});
+document.querySelectorAll('.lz-chip').forEach(function(c){c.addEventListener('click',function(){send(c.textContent);});});
+})();
+</script>
+</body>
+</html>
