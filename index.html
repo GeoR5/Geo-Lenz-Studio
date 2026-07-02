@@ -313,6 +313,40 @@ section{padding:120px 56px}
 .cal-success p{font-size:14px;color:var(--white-dim);line-height:1.8}
 @media(max-width:600px){.cal-day{font-size:12px}.cal-slot-row{grid-template-columns:1fr}.cal-legend{gap:14px}}
 
+/* MINI DATE PICKER (inquiry form) */
+.mini-date-wrap{position:relative}
+.mini-date-display{background:rgba(17,17,17,0.9);border:1px solid var(--border);color:var(--white);font-family:var(--sans);font-size:14px;font-weight:300;padding:14px 18px;cursor:none;transition:border-color 0.2s;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(4px)}
+.mini-date-display:hover{border-color:var(--gold-dim)}
+.mini-date-display.placeholder{color:rgba(245,242,238,0.2)}
+.mini-date-display .md-cal-icon{color:var(--gold);font-size:15px}
+.mini-cal-pop{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:50;background:#111;border:1px solid var(--border-hover);padding:18px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.mini-cal-pop.show{display:block}
+.mini-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mini-cal-month{font-family:var(--serif);font-size:17px;font-weight:300}
+.mini-cal-nav{display:flex;gap:6px}
+.mini-cal-nav button{width:30px;height:30px;border:1px solid var(--border);background:transparent;color:var(--white-dim);cursor:none;font-size:14px;transition:all 0.2s}
+.mini-cal-nav button:hover{color:var(--white);border-color:var(--border-hover)}
+.mini-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.mini-cal-dow{text-align:center;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--white-faint);padding:4px 0}
+.mini-cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid transparent;cursor:none;transition:all 0.15s;position:relative}
+.mini-cal-day.empty{cursor:default}
+.mini-cal-day.past{color:rgba(245,242,238,0.15);cursor:default}
+.mini-cal-day.selectable{color:var(--white);border-color:var(--border)}
+.mini-cal-day.selectable:hover{border-color:var(--gold);background:var(--gold-faint)}
+.mini-cal-day.chosen{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.mini-cal-day.taken{color:rgba(245,242,238,0.25);cursor:default}
+.mini-cal-day.taken::after{content:'';position:absolute;bottom:3px;width:3px;height:3px;border-radius:50%;background:rgba(245,242,238,0.3)}
+.mini-cal-flex{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);text-align:center}
+.mini-cal-flex button{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-dim);background:transparent;border:none;cursor:none;transition:color 0.2s}
+.mini-cal-flex button:hover{color:var(--gold)}
+
+/* PROJECT IDEA CHIPS */
+.idea-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.idea-chip{font-size:12px;letter-spacing:0.02em;color:var(--white-dim);border:1px solid var(--border);background:transparent;padding:8px 14px;cursor:none;transition:all 0.2s;font-family:var(--sans)}
+.idea-chip:hover{color:var(--white);border-color:var(--border-hover)}
+.idea-chip.active{color:var(--gold);border-color:var(--gold-dim);background:var(--gold-faint)}
+.idea-chip-hint{font-size:11px;color:rgba(245,242,238,0.3);margin-bottom:10px;line-height:1.6}
+
 
 
 /* BOOKING */
@@ -1188,15 +1222,57 @@ footer{border-top:1px solid var(--border);padding:48px 56px;display:flex;justify
               <label>Estimated budget</label>
               <select name="Budget">
                 <option value="" disabled selected>Select range</option>
+                <option>$0 – $500</option>
+                <option>$500 – $1,500</option>
                 <option>$1,500 – $3,000</option>
                 <option>$3,000 – $6,000</option>
                 <option>$6,000 – $10,000</option>
                 <option>$10,000+</option>
               </select>
             </div>
-            <div class="form-group"><label>Ideal shoot date</label><input type="text" name="Ideal Date" placeholder="Month / flexible"></div>
+            <div class="form-group">
+              <label>Ideal shoot date</label>
+              <div class="mini-date-wrap">
+                <div class="mini-date-display placeholder" id="miniDateDisplay" onclick="toggleMiniCal()">
+                  <span id="miniDateText">Select a date</span>
+                  <span class="md-cal-icon">▦</span>
+                </div>
+                <input type="hidden" name="Ideal Date" id="miniDateInput">
+                <div class="mini-cal-pop" id="miniCalPop">
+                  <div class="mini-cal-head">
+                    <div class="mini-cal-month" id="miniCalMonth">Month</div>
+                    <div class="mini-cal-nav">
+                      <button type="button" onclick="miniCalPrev(event)">‹</button>
+                      <button type="button" onclick="miniCalNext(event)">›</button>
+                    </div>
+                  </div>
+                  <div class="mini-cal-grid" id="miniCalGrid"></div>
+                  <div class="mini-cal-flex">
+                    <button type="button" onclick="miniCalFlexible(event)">I'm flexible on dates</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="form-group"><label>Tell us about your project</label><textarea name="Project Details" placeholder="Share your vision, goals, or any details that would help us prepare the perfect proposal..."></textarea></div>
+          <div class="form-group">
+            <label>Tell us about your project</label>
+            <p class="idea-chip-hint">Tap anything that applies — it helps us prepare for our conversation:</p>
+            <div class="idea-chips" id="ideaChips">
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">LinkedIn / headshots</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Full brand shoot</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Website imagery</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Social media content</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Product / e-commerce</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Jewelry / watches</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Vehicle / automotive</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Event coverage</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Press / PR kit</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Photo + video</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Ongoing / monthly</button>
+              <button type="button" class="idea-chip" onclick="toggleChip(this)">Not sure yet</button>
+            </div>
+            <textarea name="Project Details" id="projectDetails" placeholder="Anything else you'd like to share — your vision, goals, deadlines, or questions..."></textarea>
+          </div>
           <p class="form-note">Every inquiry is read personally. We'll be in touch within 2 hours to begin a conversation about your project.</p>
           <button type="submit" class="form-submit">Submit Inquiry</button>
         </form>
@@ -1296,7 +1372,7 @@ function closeMenu(){
 
 const cursor=document.getElementById('cursor');
 document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
-document.querySelectorAll('a,button,.service-card,select,input,textarea,.journey-step,.photo-strip-item,.gitem,.gfilter,.svc-row,.lightbox-close,.faq-q,.client-photo,.client-code-input').forEach(el=>{
+document.querySelectorAll('a,button,.service-card,select,input,textarea,.journey-step,.photo-strip-item,.gitem,.gfilter,.svc-row,.lightbox-close,.faq-q,.client-photo,.client-code-input,.mini-date-display,.mini-cal-day,.idea-chip').forEach(el=>{
   el.addEventListener('mouseenter',()=>cursor.classList.add('expand'));
   el.addEventListener('mouseleave',()=>cursor.classList.remove('expand'));
 });
@@ -1359,6 +1435,72 @@ function toggleFaq(el){
   document.querySelectorAll('.faq-icon').forEach(i=>i.classList.remove('open'));
   if(!isOpen){ans.classList.add('open');icon.classList.add('open')}
 }
+
+/* ---- PROJECT IDEA CHIPS ---- */
+function toggleChip(el){
+  el.classList.toggle('active');
+  const chosen=[...document.querySelectorAll('.idea-chip.active')].map(c=>c.textContent.trim());
+  const ta=document.getElementById('projectDetails');
+  const marker='Interested in: ';
+  const lines=ta.value.split('\n');
+  if(lines[0]&&lines[0].startsWith(marker)) lines.shift();
+  const rest=lines.join('\n').replace(/^\n+/,'');
+  const summary=chosen.length?marker+chosen.join(', '):'';
+  ta.value=summary?(summary+(rest?'\n\n'+rest:'')):rest;
+}
+
+/* ---- MINI DATE PICKER (inquiry form) ---- */
+let miniDate=new Date();
+function _fallbackDayStatus(){return 'available'} // used before Firebase loads / when previewing locally
+function miniStatus(key){ return (window._geoDayStatus?window._geoDayStatus(key):_fallbackDayStatus(key)); }
+function miniKey(y,m,d){ return (window._geoDateKey?window._geoDateKey(y,m,d):`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`); }
+function toggleMiniCal(){
+  const pop=document.getElementById('miniCalPop');
+  pop.classList.toggle('show');
+  if(pop.classList.contains('show')) renderMiniCal();
+}
+function miniCalPrev(e){ e.stopPropagation(); miniDate.setMonth(miniDate.getMonth()-1); renderMiniCal(); }
+function miniCalNext(e){ e.stopPropagation(); miniDate.setMonth(miniDate.getMonth()+1); renderMiniCal(); }
+function miniCalFlexible(e){
+  e.stopPropagation();
+  document.getElementById('miniDateInput').value='Flexible';
+  document.getElementById('miniDateText').textContent='Flexible on dates';
+  document.getElementById('miniDateDisplay').classList.remove('placeholder');
+  document.getElementById('miniCalPop').classList.remove('show');
+}
+function renderMiniCal(){
+  const y=miniDate.getFullYear(), m=miniDate.getMonth();
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('miniCalMonth').textContent=`${months[m]} ${y}`;
+  const first=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  const today=new Date(); today.setHours(0,0,0,0);
+  const dow=['S','M','T','W','T','F','S'];
+  let html=dow.map(d=>`<div class="mini-cal-dow">${d}</div>`).join('');
+  for(let i=0;i<first;i++) html+='<div class="mini-cal-day empty"></div>';
+  for(let d=1;d<=days;d++){
+    const key=miniKey(y,m,d);
+    const cellDate=new Date(y,m,d);
+    if(cellDate<today){ html+=`<div class="mini-cal-day past">${d}</div>`; continue; }
+    const st=miniStatus(key);
+    if(st==='booked'){ html+=`<div class="mini-cal-day taken">${d}</div>`; }
+    else { html+=`<div class="mini-cal-day selectable" onclick="_miniPick(event,${d},${m},${y})">${d}</div>`; }
+  }
+  document.getElementById('miniCalGrid').innerHTML=html;
+}
+function _miniPick(e,d,m,y){
+  e.stopPropagation();
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const label=`${months[m]} ${d}, ${y}`;
+  document.getElementById('miniDateInput').value=label;
+  document.getElementById('miniDateText').textContent=label;
+  document.getElementById('miniDateDisplay').classList.remove('placeholder');
+  document.getElementById('miniCalPop').classList.remove('show');
+}
+document.addEventListener('click',e=>{
+  const wrap=document.querySelector('.mini-date-wrap');
+  if(wrap && !wrap.contains(e.target)) document.getElementById('miniCalPop')?.classList.remove('show');
+});
 </script>
 
 <!-- ============================================================
@@ -1442,6 +1584,9 @@ function dayStatus(key){
   if(b.length>=SLOTS.length) return b.some(x=>x.status==='pending')&&!b.every(x=>x.status==='booked') ? 'pending' : 'booked';
   return 'available';
 }
+// expose for the mini date picker (regular script), so it stays in sync with real bookings
+window._geoDayStatus = dayStatus;
+window._geoDateKey = dateKey;
 
 function renderCalendar(){
   const y=calDate.getFullYear(), m=calDate.getMonth();
