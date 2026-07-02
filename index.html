@@ -520,6 +520,21 @@ footer{border-top:1px solid var(--border);padding:48px 56px;display:flex;justify
 </style>
 </head>
 <body>
+<!-- Hidden static form for Netlify build-time detection. Do not remove.
+     This registers the "inquiry" form so submissions are captured.
+     The real, visible form is further down and submits via JS. -->
+<form name="inquiry" netlify netlify-honeypot="bot-field" hidden>
+  <input type="text" name="First Name" />
+  <input type="text" name="Last Name" />
+  <input type="email" name="Email" />
+  <input type="text" name="Company" />
+  <input type="text" name="Service" />
+  <input type="text" name="Budget" />
+  <input type="text" name="Ideal Date" />
+  <textarea name="Project Details"></textarea>
+  <input name="bot-field" />
+</form>
+
 <div id="cursor"></div>
 
 <nav>
@@ -1362,16 +1377,16 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
 import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // ---- STEP 5: flip this to true once your config is pasted below ----
-const USE_FIREBASE = false;
+const USE_FIREBASE = true;
 
 // ---- STEP 4: paste your Firebase config object here ----
 const FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyDZTo6-W974yAYq2_ytIV2DhOliT4brpSQ",
+  authDomain: "geo-lenz-studio.firebaseapp.com",
+  projectId: "geo-lenz-studio",
+  storageBucket: "geo-lenz-studio.firebasestorage.app",
+  messagingSenderId: "696638784531",
+  appId: "1:696638784531:web:2eb3ca35e5e8ddd0deebe6"
 };
 
 // DEMO fallback data (used until Firebase is connected)
