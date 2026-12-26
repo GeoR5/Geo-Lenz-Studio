@@ -50,6 +50,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .hero-contact a:first-child{color:var(--gold)}
 .hero-contact a:hover{color:var(--white)}
 .hero-contact-sep{margin:0 10px;opacity:0.4}
+.hero-cta-primary{position:relative;z-index:2;opacity:0;animation:fadeUp 0.9s ease 0.65s forwards}
+.hero-secondary{position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-start;gap:18px;margin-top:22px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.9s ease 0.8s forwards}
+.hero-sec-link{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.2s}
+.hero-sec-link:hover{color:var(--white)}
+.hero-sec-link svg{flex-shrink:0}
+.hero-sec-sep{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-faint)}
 .btn-ghost{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.2s}
 .btn-ghost:hover{color:var(--white)}
 .hero-scroll{position:absolute;right:56px;bottom:80px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:2;opacity:0;animation:fadeIn 1s ease 1s forwards}
@@ -678,21 +684,21 @@ img,svg,video{max-width:100%;height:auto}
   <p class="hero-eyebrow">New York City · Visual Production Studio</p>
   <h1 class="hero-title">Power looks<br><em>different</em><br>through the right lens.</h1>
   <p class="hero-sub">Cinematic photography and visual production for collectors, brands, entrepreneurs, and experiences worth remembering.</p>
-  <div class="hero-actions">
-    <a href="sms:+15162326873?&body=Hi%20Geo%20-%20I%20found%20Geo%20Lenz%20Studio%20and%20I%27d%20like%20to%20book%20a%20session." class="btn-primary btn-text">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      Text to Get Started
-    </a>
-    <a href="#gallery" class="btn-ghost">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="7"/><polyline points="8,5 8,11"/><polyline points="5,8 8,11 11,8"/></svg>
+  <a href="sms:+15162326873?&body=Hi%20Geo%20-%20I%20found%20Geo%20Lenz%20Studio%20and%20I%27d%20like%20to%20book%20a%20session." class="btn-primary btn-text hero-cta-primary">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Text to Get Started
+  </a>
+  <div class="hero-secondary">
+    <a href="#gallery" class="hero-sec-link">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="7"/><polyline points="8,5 8,11"/><polyline points="5,8 8,11 11,8"/></svg>
       Explore Work
     </a>
+    <span class="hero-sec-sep">or</span>
+    <a href="tel:+15162326873" class="hero-sec-link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call +1 (516) 232-6873
+    </a>
   </div>
-  <p class="hero-contact">
-    <a href="tel:+15162326873">Or call +1 (516) 232-6873</a>
-    <span class="hero-contact-sep">·</span>
-    <a href="#booking">inquire online</a>
-  </p>
   <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
 </section>
 
@@ -1018,7 +1024,7 @@ img,svg,video{max-width:100%;height:auto}
       <div class="value-entry-label">Just starting out</div>
       <div class="value-entry-title">Studio Minis</div>
       <div class="value-entry-price">From $50</div>
-      <div class="value-entry-desc">A handful of beautifully finished frames — 5 to 10 images with a quick turnaround. A relaxed way for new faces, creators, and first-timers to experience the studio before a full session.</div>
+      <div class="value-entry-desc">A quick 5&ndash;10 minute session &mdash; 5 to 10 photos with clean, light editing. A relaxed, low-pressure way for new faces, creators, and first-timers to experience the studio before booking a full session.</div>
       <div class="value-tier-cta" style="margin-top:16px">Inquire &rarr;</div>
     </a>
     <div class="value-entry-side">
@@ -1365,7 +1371,7 @@ function closeMenu(){
 
 const cursor=document.getElementById('cursor');
 document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
-document.querySelectorAll('a,button,.service-card,select,input,textarea,.journey-step,.gitem,.gfilter,.svc-row,.lightbox-close,.faq-q,.client-photo,.client-code-input,.mini-date-display,.mini-cal-day,.idea-chip,.value-tier,.value-entry-link,.hero-contact a,.stat-item,.value-tier-inquire').forEach(el=>{
+document.querySelectorAll('a,button,.service-card,select,input,textarea,.journey-step,.gitem,.gfilter,.svc-row,.lightbox-close,.faq-q,.client-photo,.client-code-input,.mini-date-display,.mini-cal-day,.idea-chip,.value-tier,.value-entry-link,.stat-item,.value-tier-inquire,.hero-sec-link,.hero-cta-primary').forEach(el=>{
   el.addEventListener('mouseenter',()=>cursor.classList.add('expand'));
   el.addEventListener('mouseleave',()=>cursor.classList.remove('expand'));
 });
