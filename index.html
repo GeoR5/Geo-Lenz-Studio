@@ -50,7 +50,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .hero-contact a:first-child{color:var(--gold)}
 .hero-contact a:hover{color:var(--white)}
 .hero-contact-sep{margin:0 10px;opacity:0.4}
-.hero-cta-primary{position:relative;z-index:2;opacity:0;animation:fadeUp 0.9s ease 0.65s forwards}
+.hero-cta-primary{position:relative;z-index:2;align-self:flex-start;padding:15px 40px;opacity:0;animation:fadeUp 0.9s ease 0.65s forwards}
 .hero-secondary{position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-start;gap:18px;margin-top:22px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.9s ease 0.8s forwards}
 .hero-sec-link{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.2s}
 .hero-sec-link:hover{color:var(--white)}
@@ -204,6 +204,8 @@ a.value-entry-link{text-decoration:none;color:inherit}
 .value-entry-price{font-family:var(--serif);font-size:17px;color:var(--gold);margin-bottom:12px;letter-spacing:0.03em}
 .value-entry-desc{font-size:13px;color:var(--white-dim);line-height:1.85}
 .value-entry-desc em{font-style:normal;color:var(--gold)}
+.inline-ask{color:var(--gold);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:0.5px;transition:opacity 0.2s}
+.inline-ask:hover{opacity:0.7}
 
 /* FAQ */
 #faq{background:var(--off-black);padding:120px 56px}
@@ -429,6 +431,7 @@ footer{border-top:1px solid var(--border);padding:48px 56px;display:flex;justify
   .hero-sub{font-size:14px;margin-bottom:36px;max-width:100%}
   .hero-actions{flex-direction:column;align-items:stretch;gap:14px}
   .btn-primary{text-align:center;padding:16px 24px}
+  .hero-cta-primary{align-self:stretch;justify-content:center;padding:16px 24px}
   .btn-ghost{justify-content:center}
   .hero-scroll{display:none}
   .hero-eyebrow{font-size:10px}
@@ -1030,7 +1033,7 @@ img,svg,video{max-width:100%;height:auto}
     <div class="value-entry-side">
       <div class="value-entry-label">Flexible by design</div>
       <div class="value-entry-title">On your terms</div>
-      <div class="value-entry-desc" style="margin-top:12px">Beyond card and bank payment, we welcome <em>crypto</em> and select <em>trades</em> for the right project. If there's a fair exchange to be made, just ask.</div>
+      <div class="value-entry-desc" style="margin-top:12px">Beyond card and bank payment, we welcome <em>crypto</em> and select <em>trades</em> for the right project. If there's a fair exchange to be made, <a href="#booking" class="inline-ask">just ask</a>.</div>
     </div>
   </div>
 </section>
@@ -1371,7 +1374,7 @@ function closeMenu(){
 
 const cursor=document.getElementById('cursor');
 document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
-document.querySelectorAll('a,button,.service-card,select,input,textarea,.journey-step,.gitem,.gfilter,.svc-row,.lightbox-close,.faq-q,.client-photo,.client-code-input,.mini-date-display,.mini-cal-day,.idea-chip,.value-tier,.value-entry-link,.stat-item,.value-tier-inquire,.hero-sec-link,.hero-cta-primary').forEach(el=>{
+document.querySelectorAll('a,button,.service-card,select,input,textarea,.journey-step,.gitem,.gfilter,.svc-row,.lightbox-close,.faq-q,.client-photo,.client-code-input,.mini-date-display,.mini-cal-day,.idea-chip,.value-tier,.value-entry-link,.stat-item,.value-tier-inquire,.hero-sec-link,.hero-cta-primary,.inline-ask').forEach(el=>{
   el.addEventListener('mouseenter',()=>cursor.classList.add('expand'));
   el.addEventListener('mouseleave',()=>cursor.classList.remove('expand'));
 });
