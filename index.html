@@ -406,6 +406,16 @@ footer{border-top:1px solid var(--border);padding:48px 56px;display:flex;justify
 .journey-step-title{font-family:var(--serif);font-size:25px;font-weight:400;color:var(--white);margin:0 0 9px;line-height:1.2;letter-spacing:0.01em}
 .journey-step-desc{font-size:14px;color:var(--white-dim);line-height:1.8;margin:0;max-width:540px}
 .journey-step-timing{font-size:10px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);text-align:right;padding-top:14px;white-space:nowrap}
+/* PROCESS / OUR PHILOSOPHY */
+#process{position:relative;overflow:hidden;background:var(--off-black)}
+.process-content{position:relative;z-index:2}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border:1px solid var(--border)}
+.process-step{padding:48px 36px;border-right:1px solid var(--border)}
+.process-step:last-child{border-right:none}
+.step-num{font-family:var(--serif);font-size:54px;font-weight:300;color:var(--gold);opacity:0.4;line-height:1;margin-bottom:22px;transition:opacity 0.3s}
+.process-step:hover .step-num{opacity:0.85}
+.step-title{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--white);margin:0 0 14px;letter-spacing:0.01em}
+.step-desc{font-size:14px;color:var(--white-dim);line-height:1.8;margin:0}
 .reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s ease,transform 0.8s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .reveal-delay-1{transition-delay:0.1s}
@@ -426,6 +436,8 @@ footer{border-top:1px solid var(--border);padding:48px 56px;display:flex;justify
   #gallery,#testimonials,#faq,#client,#about,#value,#calendar{padding:90px 32px}
   .svc-info{padding:48px 40px}
   .process-steps{grid-template-columns:repeat(2,1fr)}
+  .process-step:nth-child(2){border-right:none}
+  .process-step:nth-child(1),.process-step:nth-child(2){border-bottom:1px solid var(--border)}
   .process-step:nth-child(2){border-right:none}
   .process-step:nth-child(1),.process-step:nth-child(2){border-bottom:1px solid var(--border)}
 }
