@@ -267,6 +267,15 @@ section{padding:120px 56px}
 
 
 .gitem.hidden{display:none}
+.gallery-albums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));column-gap:12px}
+.album-tile{display:block;width:100%;aspect-ratio:1.9;max-height:clamp(440px,36vw,900px);padding:0;border:0;font:inherit;color:inherit;text-align:left}
+.album-tile .gitem-overlay{opacity:1;background:radial-gradient(ellipse 66% 82% at 0% 100%,rgba(8,8,8,0.92) 0%,rgba(8,8,8,0.7) 45%,transparent 100%),linear-gradient(to top,rgba(8,8,8,0.5) 0%,transparent 40%)}
+.album-tile .gitem-cat,.album-tile .gitem-title{text-shadow:0 0 14px rgba(8,8,8,0.95),0 0 4px rgba(8,8,8,0.75)}
+.album-tile .gitem-cat{font-size:11px;margin-bottom:6px}
+.album-tile .gitem-title{font-size:clamp(26px,2.3vw,36px);font-weight:300;line-height:1.1}
+.album-tile .gitem-title em{color:var(--gold)}
+/* Below desktop size the words go under the photo, so they can never cover a face */
+@media(max-width:1399px){.album-tile{aspect-ratio:auto;max-height:none;background:var(--panel)}.gitem.album-tile img{position:relative;height:auto;aspect-ratio:1.75;max-height:460px}.album-tile .gitem-overlay{position:relative;inset:auto;background:none;padding:16px 18px 20px}}
 
 /* LIGHTBOX */
 .lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(5,5,5,0.96);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:40px}
@@ -1149,6 +1158,8 @@ img,svg,video{max-width:100%;height:auto}
   </div>
 
   <div class="gallery-filters reveal"><button class="gfilter active" onclick="filterGallery('all',this)">All Work</button>
+    <button class="gfilter" onclick="filterGallery('sweet16',this)">Sweet 16</button>
+    <button class="gfilter" onclick="filterGallery('events',this)">Events</button>
     <button class="gfilter" onclick="filterGallery('automotive',this)">Automotive</button>
     <button class="gfilter" onclick="filterGallery('jewelry',this)">Jewelry</button>
     <button class="gfilter" onclick="filterGallery('portrait',this)">Portraits</button>
@@ -1157,6 +1168,17 @@ img,svg,video{max-width:100%;height:auto}
     
   </div>
 
+  <!-- Albums: each opens its own folder, and nothing inside loads until it is clicked -->
+  <div class="gallery-albums reveal">
+    <button class="gitem shot album-tile" type="button" data-cat="sweet16" onclick="openEvent('album16','Ivanny\'s Sweet 16')">
+      <img src="photos/ivanny-2-1.avif" srcset="photos/ivanny-2-1.avif 1230w, photos/ivanny-2-1-large.avif 1645w" sizes="(min-width:1000px) 42vw, 92vw" loading="lazy" decoding="async" style="object-position:45% 42%" alt="Ivanny with her tiara in front of the city lights, photographed by Geo Lenz Studio" onerror="again(this)">
+      <span class="gitem-overlay"><span class="gitem-cat">Album · 44 photos · 23 clips</span><span class="gitem-title">Ivanny's <em>Sweet 16</em></span></span>
+    </button>
+    <button class="gitem shot album-tile" type="button" data-cat="events" onclick="openAlbum('albumEvents')">
+      <img src="photos/event01-1-1.avif" srcset="photos/event01-1-1.avif 1305w, photos/event01-1-1-large.avif 1576w" sizes="(min-width:1000px) 42vw, 92vw" loading="lazy" decoding="async" style="object-position:50% 36%" alt="Stepping into the party van, photographed by Geo Lenz Studio" onerror="again(this)">
+      <span class="gitem-overlay"><span class="gitem-cat">Album · 25 photos</span><span class="gitem-title">One night, <em>start to finish</em></span></span>
+    </button>
+  </div>
   <div class="gallery-grid reveal" id="galleryGrid">
 
     <!-- REAL: Car scene -->
@@ -1172,7 +1194,7 @@ img,svg,video{max-width:100%;height:auto}
     </div>
 
     <!-- REAL: Collection hero -->
-    <div class="gitem" data-cat="portrait" onclick="openLightbox('https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/df7154f4-1a83-49f2-9149-424df678ce4d_car_1x1.jpg?h=1f2a6b9f209529b6873988f0ed3f6721','Portrait','Signature Frame')">
+    <div class="gitem" data-cat="portrait sweet16" onclick="openLightbox('https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/df7154f4-1a83-49f2-9149-424df678ce4d_car_1x1.jpg?h=1f2a6b9f209529b6873988f0ed3f6721','Portrait','Signature Frame')">
       <img src="https://cdn.myportfolio.com/650c2ccd-b12b-4b2c-9180-214b0abf95be/df7154f4-1a83-49f2-9149-424df678ce4d_car_1x1.jpg?h=1f2a6b9f209529b6873988f0ed3f6721" alt="Geo Lenz — portrait">
       <div class="gitem-overlay"><div class="gitem-cat">Portrait</div><div class="gitem-title">Signature Frame</div></div>
     </div>
@@ -1784,7 +1806,7 @@ img,svg,video{max-width:100%;height:auto}
       <li><a href="#journey">How It Works</a></li>
       <li><a href="#booking">Book</a></li>
     </ul>
-    <div class="footer-copy">© <span id="copyYear">2026</span> Geo Lenz Studio. New York City. <span>· build 2026.12.30-1819</span></div>
+    <div class="footer-copy">© <span id="copyYear">2026</span> Geo Lenz Studio. New York City. <span>· build 2026.12.30-2303</span></div>
   </div>
 </footer>
 
@@ -1981,10 +2003,12 @@ function openAlbum(id){_opener=document.activeElement;var a=document.getElementB
 /* Folders: an album with more than one event shows a folder for each, and a folder opens only when it is clicked */
 function openFolder(t){var a=t.closest('.album'),k=[].indexOf.call(t.parentNode.children,t);a.classList.add('in');a.querySelectorAll('.album-ev')[k].classList.add('on');a.scrollTop=0;a.querySelector('.album-back').focus()}
 function closeFolder(){var a=document.querySelector('.album.show.in');if(!a)return false;var k=[].findIndex.call(a.querySelectorAll('.album-ev'),function(e){return e.classList.contains('on')});a.classList.remove('in');a.querySelectorAll('.album-ev')[k].classList.remove('on');a.scrollTop=0;a.querySelectorAll('.folder')[k].focus();return true}
+/* From the Gallery: goes straight to one event's folder */
+function openEvent(id,title){openAlbum(id);var a=document.getElementById(id),k=[].findIndex.call(a.querySelectorAll('.album-ev'),function(e){return e.dataset.title===title}),f=a.querySelectorAll('.folder')[k];if(f)openFolder(f)}
 function closeAlbum(){var a=document.querySelector('.album.show');if(!a)return;closeFolder();a.classList.remove('show');document.documentElement.style.overflow='';if(_opener)_opener.focus({preventScroll:true})}
 /* A photo that failed to load gets one more try. Very old browsers cannot show these photos, so the buttons hide there */
 function again(i){if(i.dataset.again)return;i.dataset.again=1;setTimeout(function(){i.src=i.getAttribute('src').split('?')[0]+'?again'},1500)}
-(function(){var t=new Image();t.onerror=function(){document.querySelectorAll('.svc-open').forEach(function(b){b.style.display='none'})};t.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAA2iAhoNCAyExxHh4Xd0000wsAAAJA1jjx+iFA='})();
+(function(){var t=new Image();t.onerror=function(){document.querySelectorAll('.svc-open,.album-tile').forEach(function(b){b.style.display='none'})};t.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAA2iAhoNCAyExxHh4Xd0000wsAAAJA1jjx+iFA='})();
 (function(){var L=document.getElementById('lightbox'),x=null;
   L.addEventListener('touchstart',function(e){x=e.touches.length===1&&e.target.tagName!=='VIDEO'?e.touches[0].clientX:null},{passive:true});
   L.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>45)lbNav(d<0?1:-1)},{passive:true});
