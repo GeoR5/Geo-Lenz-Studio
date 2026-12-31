@@ -519,6 +519,16 @@ a.value-entry-link{text-decoration:none;color:inherit}
 .form-success h3{font-family:var(--serif);font-size:26px;font-weight:300;margin-bottom:12px}
 
 /* SHOWN WHEN A REQUEST DOES NOT GO THROUGH */
+.refer{border:1px solid var(--gold-dim);background:linear-gradient(rgba(201,169,110,0.08),rgba(201,169,110,0.02));padding:22px 22px 18px;margin:8px 0}
+.refer-t{font-family:var(--serif);font-size:28px;font-weight:300;line-height:1.2;margin-bottom:10px;text-wrap:balance}
+.refer-t em{font-style:italic;color:var(--gold)}
+.refer-w{font-family:var(--serif);font-size:20px;font-weight:300;line-height:1.4;color:var(--white);margin-bottom:12px}
+.refer-s{font-size:14px;color:var(--white-dim);line-height:1.7;margin-bottom:18px}
+.refer-s strong{color:var(--gold);font-weight:400}
+.refer .form-row{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.refer-n{font-size:13px;color:var(--white-dim);line-height:1.6;margin-top:12px}
+.refer-n.ok{color:var(--gold)}
+.refer-f{font-size:12px;color:var(--white-soft);line-height:1.65;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
 .send-error{display:none;margin-top:16px;padding:18px 20px;border:1px solid rgba(224,92,92,0.45);border-left:2px solid #e05c5c;background:var(--panel);font-size:14px;line-height:1.7;color:var(--white)}
 .send-error.show{display:block}
 .send-error a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
@@ -842,6 +852,8 @@ img,svg,video{max-width:100%;height:auto}
   <input type="text" name="Budget" />
   <input type="text" name="Ideal Date" />
   <textarea name="Project Details"></textarea>
+  <input type="text" name="Referred By" />
+  <input type="tel" name="Referrer Phone" />
   <input type="hidden" name="subject" data-remove-prefix value="New inquiry from the website" />
   <input name="bot-field" />
 </form>
@@ -854,6 +866,8 @@ img,svg,video{max-width:100%;height:auto}
   <input type="text" name="Service" />
   <input type="text" name="Requested Date" />
   <input type="text" name="Time" />
+  <input type="text" name="Referred By" />
+  <input type="tel" name="Referrer Phone" />
   <input name="bot-field" />
 </form>
 
@@ -890,8 +904,8 @@ img,svg,video{max-width:100%;height:auto}
   <p class="hero-eyebrow">New York City · Visual Production Studio</p>
   <h1 class="hero-title">Your story looks<br><em>different</em><br>through the right lens.</h1>
   <p class="hero-sub">Cinematic photography and visual production for quinceañeras, sweet 16s, individuals, entrepreneurs, businesses, and the experiences worth remembering.</p>
-  <p class="hero-uplift">Let’s create something extraordinary &mdash; <a href="sms:+15162326873?&body=Hi%20Geo%20-%20I%20found%20Geo%20Lenz%20Studio%20and%20I%27d%20like%20to%20book%20a%20session." class="uplift-link">send me a message</a>.</p>
-  <a href="sms:+15162326873?&body=Hi%20Geo%20-%20I%20found%20Geo%20Lenz%20Studio%20and%20I%27d%20like%20to%20book%20a%20session." class="btn-primary btn-text hero-cta-primary">
+  <p class="hero-uplift">Let’s create something extraordinary &mdash; <a href="sms:+15162326873?&body=Hi%20Geo%20-%20I%20found%20Geo%20Lenz%20Studio%20and%20I%27d%20like%20to%20book%20a%20session.%0A%0AReferred%20by%20(name%20and%20number%20for%205%25%20off%20my%20first%20session):%20" class="uplift-link">send me a message</a>.</p>
+  <a href="sms:+15162326873?&body=Hi%20Geo%20-%20I%20found%20Geo%20Lenz%20Studio%20and%20I%27d%20like%20to%20book%20a%20session.%0A%0AReferred%20by%20(name%20and%20number%20for%205%25%20off%20my%20first%20session):%20" class="btn-primary btn-text hero-cta-primary">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     Text to Get Started
   </a>
@@ -1566,6 +1580,17 @@ img,svg,video{max-width:100%;height:auto}
           <option>Other</option>
         </select>
       </div>
+      <div class="refer" role="group" aria-labelledby="calRefTitle">
+            <p class="refer-t" id="calRefTitle">Great experiences are worth <em>sharing</em>.</p>
+            <p class="refer-w">Your trust and recommendations mean the world to us. As a token of our appreciation, we’re proud to reward those who share our work with others.</p>
+            <p class="refer-s">Were you referred by someone? With a verified referral, you’ll receive <strong>5% off</strong> your first session, and the person who referred you will receive a <strong>5% referral reward</strong>, based on the package selected or total invoiced price.</p>
+            <div class="form-row">
+              <div class="form-group"><label for="calRefName">Their name</label><input type="text" id="calRefName" placeholder="Who sent you?" maxlength="80" autocomplete="off" oninput="referral('cal')"></div>
+              <div class="form-group"><label for="calRefPhone">Their number</label><input type="tel" id="calRefPhone" placeholder="So we can reach them" maxlength="30" autocomplete="off" data-who="their" oninput="this.setCustomValidity('');referral('cal')" onblur="tidyPhone(this);referral('cal')"></div>
+            </div>
+            <p class="refer-n" id="calRefNote" role="status">Found us on your own? Skip ahead.</p>
+            <p class="refer-f">Referral rewards are subject to verification and approval. <span style="white-space:nowrap">Self-referrals</span>, duplicate claims, and retroactive referrals are not eligible. Referral rewards are issued following the successful completion and full payment of your session.</p>
+          </div>
       <button class="cal-request-btn" id="calRequestBtn" onclick="submitBookingRequest()">Request This Date</button>
       <div class="send-error" id="calError" role="alert"></div>
     </div>
@@ -1722,6 +1747,17 @@ img,svg,video{max-width:100%;height:auto}
             <p class="detail-encourage">The more you share, the better we can prepare — tell us your vision.</p>
             <textarea name="Project Details" id="projectDetails" placeholder="A few things that help us: What are you hoping to capture? Where will these images live (LinkedIn, website, press, social)? Any timeline or deadline? A brand, mood, or style you love? The more detail, the more prepared we'll be for our conversation."></textarea>
           </div>
+          <div class="refer" role="group" aria-labelledby="fRefTitle">
+            <p class="refer-t" id="fRefTitle">Great experiences are worth <em>sharing</em>.</p>
+            <p class="refer-w">Your trust and recommendations mean the world to us. As a token of our appreciation, we’re proud to reward those who share our work with others.</p>
+            <p class="refer-s">Were you referred by someone? With a verified referral, you’ll receive <strong>5% off</strong> your first session, and the person who referred you will receive a <strong>5% referral reward</strong>, based on the package selected or total invoiced price.</p>
+            <div class="form-row">
+              <div class="form-group"><label for="fRefName">Their name</label><input type="text" id="fRefName" name="Referred By" placeholder="Who sent you?" maxlength="80" autocomplete="off" oninput="referral('f')"></div>
+              <div class="form-group"><label for="fRefPhone">Their number</label><input type="tel" id="fRefPhone" name="Referrer Phone" placeholder="So we can reach them" maxlength="30" autocomplete="off" data-who="their" oninput="this.setCustomValidity('');referral('f')" onblur="tidyPhone(this);referral('f')"></div>
+            </div>
+            <p class="refer-n" id="fRefNote" role="status">Found us on your own? Skip ahead.</p>
+            <p class="refer-f">Referral rewards are subject to verification and approval. <span style="white-space:nowrap">Self-referrals</span>, duplicate claims, and retroactive referrals are not eligible. Referral rewards are issued following the successful completion and full payment of your session.</p>
+          </div>
           <p class="form-note">Every inquiry is read personally. We'll be in touch within 2 hours to begin a conversation about your project.</p>
           <button type="submit" class="form-submit">Submit Inquiry</button>
           <div class="send-error" id="formError" role="alert"></div>
@@ -1748,7 +1784,7 @@ img,svg,video{max-width:100%;height:auto}
       <li><a href="#journey">How It Works</a></li>
       <li><a href="#booking">Book</a></li>
     </ul>
-    <div class="footer-copy">© <span id="copyYear">2026</span> Geo Lenz Studio. New York City. <span>· build 2026.12.27-1220</span></div>
+    <div class="footer-copy">© <span id="copyYear">2026</span> Geo Lenz Studio. New York City. <span>· build 2026.12.30-1819</span></div>
   </div>
 </footer>
 
@@ -1845,10 +1881,27 @@ function tidyPhone(box){
   if(d.length===11 && d[0]==='1') d=d.slice(1);
   if(d.length===10 && !/^\s*\+(?!1)/.test(box.value)) box.value='('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6);
   const bad=box.value.trim()!=='' && d.length<(/^\s*\+/.test(box.value)?8:10);
-  box.setCustomValidity(bad?'Please check your phone number, or leave it blank.':'');
+  box.setCustomValidity(bad?'Please check '+(box.dataset.who||'your')+' phone number, or leave it blank.':'');
   return !bad;
 }
 document.getElementById('fPhone').addEventListener('input',function(){ this.setCustomValidity(''); });
+/* Referrals: with a name and a number, the client gets 5% off their first session and the person who sent them gets a 5% reward, once Geo has verified it.
+   Half-filled boxes never stop a request from being sent. p is 'f' for the inquiry form and 'cal' for the calendar. */
+function referral(p){
+  const el=i=>document.getElementById(p+i), digits=b=>b.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+  const name=el('RefName').value.trim(), box=el('RefPhone'), phone=box.value.trim(), d=digits(box), note=el('RefNote');
+  const own=d.length>6&&d===digits(el('Phone')), full=!!name&&!own&&d.length>=(phone[0]==='+'?8:10);
+  const say=own?'That\u2019s your own number. Add theirs.':full?'Got it. We\u2019ll confirm your 5%.':name?'Add their number too for the 5%.':phone?'Add their name too for the 5%.':'Found us on your own? Skip ahead.';
+  if(note.textContent!==say) note.textContent=say;
+  note.classList.toggle('ok',full);
+  return {
+    given:!!(name||phone),
+    by:name||(phone?'Name not given':'No one'),
+    phone:phone?phone+(own?' (same as their own number)':''):'Not given',
+    subject:name?', referred by '+name:'',
+    text:name?' I was referred by '+name+(phone?', '+phone:'')+'.':''
+  };
+}
 function handleSubmit(e){
   e.preventDefault();
   const form=document.getElementById('bookingForm');
@@ -1858,8 +1911,13 @@ function handleSubmit(e){
   const service=data.get('Service')||'a session';
   const phoneBox=document.getElementById('fPhone');
   if(!tidyPhone(phoneBox)){ phoneBox.reportValidity(); return false; }
+  const refBox=document.getElementById('fRefPhone');
+  if(!tidyPhone(refBox)){ refBox.reportValidity(); return false; }
+  const ref=referral('f');
   data.set('Phone',phoneBox.value.trim()||'Not given');
-  data.set('subject','New inquiry: '+who+' ('+service+')');
+  data.set('Referred By',ref.by);
+  if(ref.given) data.set('Referrer Phone',ref.phone); else data.delete('Referrer Phone');
+  data.set('subject','New inquiry: '+who+' ('+service+')'+ref.subject);
   document.getElementById('formError').classList.remove('show');
   btn.disabled=true; btn.textContent='Sending\u2026';
   sendToGeo(data)
@@ -1867,7 +1925,7 @@ function handleSubmit(e){
       form.style.display='none';
       document.getElementById('formSuccess').classList.add('show');
     })
-    .catch(()=>showSendError('formError','Hi Geo - this is '+who+'. I tried to reach you through your website about '+service+'.'))
+    .catch(()=>showSendError('formError','Hi Geo - this is '+who+'. I tried to reach you through your website about '+service+'.'+ref.text))
     .finally(()=>{ btn.disabled=false; btn.textContent='Submit Inquiry'; });
   return false;
 }
@@ -2197,6 +2255,8 @@ window.submitBookingRequest=async function(){
   const phoneBox=document.getElementById('calPhone');
   if(!tidyPhone(phoneBox)){ alert('Please check your phone number, or leave it blank.'); return; }
   const phone=phoneBox.value.trim()||'Not given';
+  if(!tidyPhone(document.getElementById('calRefPhone'))){ alert('Please check their phone number, or leave it blank.'); return; }
+  const ref=referral('cal');
   const btn=document.getElementById('calRequestBtn');
   const dateTxt=document.getElementById('calSlotsDate').textContent;
   const slotTxt=SLOTS.find(s=>s.id===selectedSlot).label;
@@ -2207,11 +2267,12 @@ window.submitBookingRequest=async function(){
   try{
     await sendToGeo({
       'form-name':'schedule',
-      'subject':`Booking request: ${dateTxt}, ${slotTxt} (${name})`,
-      'Name':name, 'email':email, 'Phone':phone, 'Service':service, 'Requested Date':dateTxt, 'Time':slotTxt
+      'subject':`Booking request: ${dateTxt}, ${slotTxt} (${name})${ref.subject}`,
+      'Name':name, 'email':email, 'Phone':phone, 'Service':service, 'Requested Date':dateTxt, 'Time':slotTxt,
+      'Referred By':ref.by, ...(ref.given?{'Referrer Phone':ref.phone}:{})
     });
   }catch(err){
-    showSendError('calError',`Hi Geo - this is ${name}. I'd like to book ${dateTxt} (${slotTxt}) for ${service}.`);
+    showSendError('calError',`Hi Geo - this is ${name}. I'd like to book ${dateTxt} (${slotTxt}) for ${service}.${ref.text}`);
     btn.disabled=false; btn.textContent='Request This Date';
     return;
   }
